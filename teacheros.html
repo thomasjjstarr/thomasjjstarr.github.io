@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeacherOS — Thomas Starr</title>
+<meta name="description" content="TeacherOS turns a publisher's curriculum into a ready-to-teach school year, with Universal Design for Learning built into every lesson plan.">
+<meta name="theme-color" content="#005030">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://thomasjjstarr.com/teacheros.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thomas Starr">
+<meta property="og:title" content="TeacherOS — Thomas Starr">
+<meta property="og:description" content="TeacherOS turns a publisher's curriculum into a ready-to-teach school year, with Universal Design for Learning built into every lesson plan.">
+<meta property="og:url" content="https://thomasjjstarr.com/teacheros.html">
+<meta property="og:image" content="https://thomasjjstarr.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thomas Starr, Instructional Designer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TeacherOS — Thomas Starr">
+<meta name="twitter:description" content="TeacherOS turns a publisher's curriculum into a ready-to-teach school year, with Universal Design for Learning built into every lesson plan.">
+<meta name="twitter:image" content="https://thomasjjstarr.com/og-image.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#005030;--navy-mid:#0D6B44;--gold:#F05B01;--gold-lite:#F58A42;--gold-dim:#B03F00;--cream:#f8f4ec;--cream-mid:#f0e9d8;--white:#ffffff;--text:#1a1a2e;--text-mid:#3a3a5c;--text-lite:#6b6b8a}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(0,80,48,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(240,91,1,0.15)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;text-decoration:none}
+.nav-logo span{color:#F05B01;font-style:italic}
+.nav-links{display:flex;gap:36px}
+.nav-links a{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:#F05B01}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:#fff}
+@media(max-width:768px){.nav-links{display:none}.nav-toggle{display:flex}.site-nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:rgba(0,80,48,0.98);padding:24px 40px;gap:20px}}
+.page-hero{background:var(--navy);padding:140px 60px 100px;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold),transparent)}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(135deg,transparent 40%,rgba(240,91,1,0.04) 40%,rgba(240,91,1,0.04) 60%,transparent 60%);background-size:80px 80px}
+.page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.page-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.page-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);display:block}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,80px);font-weight:300;color:var(--white);line-height:1.05}
+.page-title em{font-style:italic;color:var(--gold)}
+.page-subtitle{font-size:16px;font-weight:300;color:rgba(255,255,255,0.5);margin-top:20px;max-width:560px;line-height:1.7}
+.phil-body{background:var(--white);padding:120px 60px}
+.phil-inner{max-width:780px;margin:0 auto}
+.phil-lead{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;font-style:italic;color:var(--navy);line-height:1.5;border-left:4px solid var(--gold);padding:24px 32px;background:var(--cream);margin-bottom:56px}
+.phil-section-label{font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:12px;margin-top:56px;display:flex;align-items:center;gap:10px}
+.phil-section-label::before{content:'';width:20px;height:1px;background:var(--gold);display:block}
+.phil-section-label:first-of-type{margin-top:0}
+.phil-h2{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--navy);line-height:1.15;margin-bottom:20px}
+.phil-h2 em{font-style:italic;color:var(--gold-dim)}
+.phil-text{font-size:16px;font-weight:300;color:var(--text-mid);line-height:1.9;margin-bottom:20px}
+.phil-principles{margin:48px 0;display:flex;flex-direction:column;gap:2px;background:var(--cream-mid)}
+.phil-principle{background:var(--white);padding:32px 36px;display:grid;grid-template-columns:48px 1fr;gap:24px;align-items:start;transition:background 0.3s}
+.phil-principle:hover{background:#fdfbf7}
+.phil-principle-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:rgba(240,91,1,0.25);line-height:1}
+.phil-principle-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.phil-principle-text{font-size:14px;font-weight:300;color:var(--text-lite);line-height:1.7}
+.site-footer{background:#00331F;border-top:1px solid rgba(240,91,1,0.15);padding:60px}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr 1fr;gap:40px;align-items:start;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.footer-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff}
+.footer-title{font-size:12px;color:rgba(255,255,255,0.35);margin-top:4px;letter-spacing:0.1em;text-transform:uppercase}
+.footer-nav{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center}
+.footer-nav a{font-size:12px;color:rgba(255,255,255,0.45);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.footer-nav a:hover{color:#F05B01}
+.footer-right{text-align:right}
+.footer-right a{font-size:14px;color:#F05B01;text-decoration:none;display:block;margin-bottom:6px}
+.footer-right p{font-size:13px;color:rgba(255,255,255,0.35)}
+.footer-bottom{max-width:1200px;margin:24px auto 0;text-align:center;font-size:12px;color:rgba(255,255,255,0.2);letter-spacing:0.08em}
+@media(max-width:900px){.page-hero,.phil-body{padding-left:32px;padding-right:32px}.phil-body{padding-top:80px;padding-bottom:80px}.footer-inner{grid-template-columns:1fr;text-align:center}.footer-right{text-align:center}.footer-nav{justify-content:center}.site-footer{padding:48px 24px}}
+
+/* ── Brand palette matched to the U logo (orange #F05B01, green #005030).
+   The two logo colors are only 2.8:1 against each other, so text uses
+   nearby shades that pass WCAG AA; fills, buttons, and borders keep the exact logo colors. ── */
+:root{--gold-text-lg:#FF7A26;--gold-text:#FFAA70;--on-gold:#00261A}
+html body :is(.nav-logo span,.hero-name span,.page-title em,.decision-num,.philosophy-quote span,.approach-heading em){color:var(--gold-text-lg)}
+html body :is(.nav-links a.active,.hero-eyebrow,.page-eyebrow,.hero-card-label,.cred-label,.approach-eyebrow,.alc-tag,th,.contact-item-label,.form-label){color:var(--gold-text)}
+html body .site-footer a{color:var(--gold-text-lg)}
+html body :is(.btn-primary,.featured-tag,.artifact-badge,.app-launch-btn,.btn-dl,.btn-gold){color:var(--on-gold)}
+html body .artifact-tab.active{color:#ffffff}
+
+/* ── Refinements: calmer headers, intentional decorative numbers, white cards ── */
+html body :is(.hero,.page-hero,.contact-wrap,.philosophy-strip)::before{opacity:.3}
+html body .phil-principle-num{color:#F4B488}
+html body .phil-lead{background:#fff;box-shadow:0 18px 48px rgba(0,40,24,.12)}
+
+/* ── Accessibility: skip link, visible keyboard focus, reduced motion ── */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#005030;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #F05B01;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 5px #F05B01}
+#main:focus{outline:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+.btn-primary{display:inline-block;background:var(--gold);font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:background 0.2s}
+.btn-primary:hover{background:var(--gold-lite)}
+.phil-text strong{font-weight:600;color:var(--navy)}
+.tos-figure{margin:56px 0}
+.tos-mock{background:var(--cream);border:1px solid var(--cream-mid);border-radius:12px;padding:20px;box-shadow:0 18px 48px rgba(0,40,24,.10);font-family:'Outfit',sans-serif}
+.tos-week{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:4px 4px 14px}
+.tos-week-title{font-weight:600;color:var(--navy);font-size:15px}
+.tos-week-meta{font-size:13px;color:var(--text-lite)}
+.tos-pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.tos-pill-now{background:rgba(0,80,48,.1);color:var(--navy)}
+.tos-pill-test{background:#fdeee4;color:var(--gold-dim)}
+.tos-row{display:flex;align-items:center;gap:12px;background:#fff;border-left:4px solid var(--navy-mid);padding:11px 14px;margin-top:2px;font-size:14px}
+.tos-row-open{border-left-color:var(--gold)}
+.tos-day{width:56px;flex-shrink:0;font-size:12px;color:var(--text-lite)}
+.tos-num{width:28px;flex-shrink:0;font-size:12px;font-weight:600;color:var(--text-lite)}
+.tos-title{flex:1;min-width:0;color:var(--text);font-weight:500}
+.tos-dot{width:12px;height:12px;border-radius:50%;border:2px solid #c9c4d6;flex-shrink:0}
+.tos-dot-ready{background:var(--navy-mid);border-color:var(--navy-mid)}
+.tos-dot-draft{background:#fff;border-color:var(--gold)}
+.tos-plan{background:#fff;border-left:4px solid var(--gold);padding:4px 18px 18px 18px;margin-top:0}
+.tos-plan-obj{font-size:14px;color:var(--text-mid);line-height:1.6;margin-bottom:10px}
+.tos-plan-obj strong{color:var(--navy)}
+.tos-plan-phase{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dim)}
+.tos-plan-script{font-size:14px;font-style:italic;color:var(--text-mid);border-left:3px solid rgba(13,107,68,.35);background:rgba(13,107,68,.05);padding:8px 12px;margin:6px 0 14px;line-height:1.6}
+.tos-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tos-layers div{background:var(--cream);padding:10px 12px;font-size:12.5px;line-height:1.5;color:var(--text-mid)}
+.tos-layers span{display:block;font-weight:600;color:var(--navy);margin-bottom:2px}
+.tos-figure figcaption{font-size:13px;color:var(--text-lite);margin-top:12px;text-align:center}
+.tos-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--cream-mid);margin:32px 0}
+.tos-tier{background:#fff;padding:28px 24px}
+.tos-tier-label{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.tos-tier-text{font-size:14px;font-weight:300;color:var(--text-mid);line-height:1.7}
+.tos-cta{margin-top:64px;background:var(--navy);padding:48px 40px;text-align:center}
+.tos-cta-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:#fff;margin-bottom:12px}
+.tos-cta-text{font-size:15px;font-weight:300;color:rgba(255,255,255,.75);line-height:1.7;max-width:520px;margin:0 auto 28px}
+@media(max-width:700px){.tos-layers,.tos-tiers{grid-template-columns:1fr}.tos-day{width:48px}.tos-cta{padding:40px 24px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Thomas <span>Starr</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" class="active">Projects</a><a href="philosophy.html">Philosophy</a><a href="resume.html">Résumé</a><a href="contact.html">Contact</a>
+    </div>
+    <button class="nav-toggle" onclick="this.setAttribute('aria-expanded',this.parentElement.parentElement.classList.toggle('open'))" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<section class="page-hero" id="main" tabindex="-1">
+  <div class="page-hero-inner">
+    <p class="page-eyebrow">Project · In Development</p>
+    <h1 class="page-title">TeacherOS:<br><em>the year, already planned.</em></h1>
+    <p class="page-subtitle">A planning platform that turns a publisher's curriculum into a ready-to-teach school year, with support for every learner built into every lesson. The teacher stays in charge.</p>
+  </div>
+</section>
+
+<section class="phil-body">
+  <div class="phil-inner">
+    <div class="phil-lead">"Every August, teachers rebuild the same plan by hand: copying a scope and sequence into a pacing guide, laying it over the calendar, reshuffling it after every snow day, then writing differentiation as a separate layer on top."</div>
+
+    <p class="phil-section-label">The Idea</p>
+    <h2 class="phil-h2">Curriculum, calendar, and differentiation<br><em>as one flow.</em></h2>
+    <p class="phil-text">Most planning tools treat those as three separate jobs. TeacherOS connects them. The publisher's curriculum comes in, the calendar fills itself, and every lesson arrives already designed for the full range of learners, ready for the teacher to review and make their own.</p>
+
+    <p class="phil-section-label">How It Works</p>
+    <h2 class="phil-h2">From publisher to classroom<br><em>in five steps.</em></h2>
+    <div class="phil-principles">
+      <div class="phil-principle"><span class="phil-principle-num">01</span><div><h3 class="phil-principle-title">The curriculum comes in.</h3><p class="phil-principle-text">A teacher uploads the publisher's scope and sequence or pacing guide (PDF, Word, Excel, or even a photo) and TeacherOS reads every lesson: titles, vocabulary, standards, and quiz and test days. The long-term goal is a publisher connector that sends this automatically.</p></div></div>
+      <div class="phil-principle"><span class="phil-principle-num">02</span><div><h3 class="phil-principle-title">The calendar fills itself.</h3><p class="phil-principle-text">Lessons land on real teaching days, skipping weekends, holidays, workdays, and testing windows. Lose a day to weather or an assembly, and one tap moves everything after it forward.</p></div></div>
+      <div class="phil-principle"><span class="phil-principle-num">03</span><div><h3 class="phil-principle-title">The teacher reviews a timeline.</h3><p class="phil-principle-text">The whole year, week by week, with assessments marked and the current week highlighted. Any lesson expands in place.</p></div></div>
+      <div class="phil-principle"><span class="phil-principle-num">04</span><div><h3 class="phil-principle-title">Each lesson becomes a full plan.</h3><p class="phil-principle-text">TeacherOS drafts an objective, a lesson flow with a sample script for each phase, layered supports, and a check for understanding. The script isn't meant to be read aloud. It's there so a teacher can picture the lesson before shaping it.</p></div></div>
+      <div class="phil-principle"><span class="phil-principle-num">05</span><div><h3 class="phil-principle-title">The teacher makes it their own.</h3><p class="phil-principle-text">Edit it, rebuild it, or mark it ready to teach. TeacherOS offers curated options; the professional judgment stays with the teacher.</p></div></div>
+    </div>
+
+    <figure class="tos-figure" aria-labelledby="tos-fig-cap">
+      <div class="tos-mock" role="img" aria-label="Illustration of the TeacherOS timeline: a week of history lessons with one lesson expanded to show its plan">
+        <div class="tos-week">
+          <span class="tos-week-title">Week 2</span><span class="tos-week-meta">Aug 17–21 · L6–10</span><span class="tos-pill tos-pill-now">This week</span><span class="tos-pill tos-pill-test">1 quiz</span>
+        </div>
+        <div class="tos-row"><span class="tos-day">Mon 17</span><span class="tos-num">L6</span><span class="tos-title">Landforms and the Beginning of Nations</span><span class="tos-dot tos-dot-ready"></span></div>
+        <div class="tos-row"><span class="tos-day">Tue 18</span><span class="tos-num">L7</span><span class="tos-title">The Land of Beginnings</span><span class="tos-dot tos-dot-ready"></span></div>
+        <div class="tos-row tos-row-open"><span class="tos-day">Wed 19</span><span class="tos-num">L8</span><span class="tos-title">Geography Skills: Reading Maps</span><span class="tos-pill tos-pill-test">Quiz</span><span class="tos-dot tos-dot-draft"></span></div>
+        <div class="tos-plan">
+          <p class="tos-plan-obj"><strong>Objective:</strong> I can use a map key and compass rose to find places.</p>
+          <p class="tos-plan-phase">Opening · 5 min</p>
+          <p class="tos-plan-script">"Here's a mystery map. With your partner, find one clue that tells you which way is north."</p>
+          <div class="tos-layers">
+            <div><span>For everyone</span>Picture vocabulary cards, directions shown and spoken</div>
+            <div><span>For some</span>Labeled map frame, a challenge route to plan</div>
+            <div><span>For a few</span>Tactile map, quiz read aloud</div>
+          </div>
+        </div>
+        <div class="tos-row"><span class="tos-day">Thu 20</span><span class="tos-num">L9</span><span class="tos-title">Life in Ancient Times</span><span class="tos-dot"></span></div>
+      </div>
+      <figcaption id="tos-fig-cap">Illustration of the Timeline view, with one lesson expanded to its plan.</figcaption>
+    </figure>
+
+    <p class="phil-section-label">Support for Every Learner</p>
+    <h2 class="phil-h2">Universal Design for Learning,<br><em>built in rather than bolted on.</em></h2>
+    <p class="phil-text">Strategies designed for students with special needs help every student. Some students won't need every support; others will need them for a while. So TeacherOS doesn't keep accommodations in a separate document. They live inside every plan, in three layers:</p>
+    <div class="tos-tiers">
+      <div class="tos-tier"><p class="tos-tier-label">For everyone</p><p class="tos-tier-text">Supports woven into every phase: visual and spoken directions, vocabulary previews, chunked steps, partner talk, and choice in how to show learning.</p></div>
+      <div class="tos-tier"><p class="tos-tier-label">For some</p><p class="tos-tier-text">Targeted help or extra challenge for students who need it right now: sentence frames, worked examples, small-group reteaching, extension prompts.</p></div>
+      <div class="tos-tier"><p class="tos-tier-label">For a few</p><p class="tos-tier-text">Intensive supports for students with IEPs, 504s, or significant needs, for as long as they need them.</p></div>
+    </div>
+    <p class="phil-text">Every plan also carries UDL's three principles: more than one way to engage, more than one way to take in the content, and more than one way to show what was learned.</p>
+
+    <p class="phil-section-label">Design Commitments</p>
+    <h2 class="phil-h2">What TeacherOS<br><em>will and won't do.</em></h2>
+    <p class="phil-text"><strong>Guided choice, teacher in charge.</strong> The system suggests; the teacher decides. Nothing reaches students without a teacher reviewing it.</p>
+    <p class="phil-text"><strong>Respect for publishers.</strong> TeacherOS works from lesson outlines (titles, vocabulary, standards, pacing) and writes original plans. It never copies textbook or teacher-edition content.</p>
+    <p class="phil-text"><strong>Built on open standards.</strong> The roadmap follows 1EdTech standards that schools and publishers already use: CASE for official state standards, Common Cartridge for course packages, and later OneRoster and LTI for school-wide use.</p>
+
+    <p class="phil-section-label">Where It Stands</p>
+    <h2 class="phil-h2">A working prototype,<br><em>built around a real school year.</em></h2>
+    <p class="phil-text">The prototype runs the full loop for one teacher: curriculum import, auto-pacing, the missed-day shift, the timeline, and UDL-designed lesson plans. It was designed around a real year of 5th-grade history pacing guides, holidays and all. Next come standards for every state, a small pilot with a few teachers, and publisher connectors.</p>
+
+    <div class="tos-cta">
+      <p class="tos-cta-title">Interested in TeacherOS?</p>
+      <p class="tos-cta-text">I'd love to talk with teachers who want to try it, schools interested in a pilot, and publishers curious about connecting their curriculum.</p>
+      <a href="contact.html" class="btn-primary">Get in Touch →</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><p class="footer-name">Thomas Starr</p><p class="footer-title">Instructional Designer</p></div>
+    <nav class="footer-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="philosophy.html">Philosophy</a><a href="resume.html">Résumé</a><a href="contact.html">Contact</a></nav>
+    <div class="footer-right"><a href="mailto:thomasjjstarr@gmail.com">thomasjjstarr@gmail.com</a><a href="https://www.linkedin.com/in/thomas-starr-62734a213/" target="_blank" rel="noopener">LinkedIn</a><p>Deltona, Florida</p></div>
+  </div>
+  <p class="footer-bottom">© 2026 Thomas Starr · Instructional Designer · Built with purpose.</p>
+</footer>
+</body>
+</html>
