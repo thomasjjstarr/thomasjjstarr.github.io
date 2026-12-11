@@ -966,7 +966,8 @@ function canStand(r,c,allowChest){
   if(t==='C'&&!isChestLooted(r,c)&&!allowChest)return false;
   return true;
 }
-function exploreActive(){return exploring&&document.getElementById('screen-explore').classList.contains('active')&&!overlayOpen();}
+function exploreActive(){return exploring&&document.getElementById('screen-explore').classList.contains('active')&&!overlayOpen()&&!document.getElementById('cs-overlay');}
+let obstaclesPaused=true;
 function grantSafeMoment(ms){invulnUntil=Math.max(invulnUntil,nowMs()+(ms||SAFE_MS));}
 
 function hurtHero(dmg,msg){
@@ -989,7 +990,8 @@ function moverHitMsg(){return 'BONK! THE '+zone.moverName+' GOT YOU. WAIT FOR A 
 
 // Each frame while exploring: did a boulder or log roll into the hero?
 function updateObstacles(now){
-  if(!exploreActive())return;
+  if(!exploreActive()){obstaclesPaused=true;return;}
+  if(obstaclesPaused){obstaclesPaused=false;grantSafeMoment();return;}
   if(now<jumpUntil||now<invulnUntil)return;
   const hit=moverAt(save.py,save.px,now);
   if(!hit)return;
