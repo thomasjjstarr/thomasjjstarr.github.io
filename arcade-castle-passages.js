@@ -13,7 +13,7 @@
       or gate opens, a trapdoor shows up nearby for a short while.
       Step on it to drop in. Mini game: skip count across stepping stones.
 
-   Teacher test mode: add ?passages=show to the page address. A small
+   Teacher test mode: add ?zl=starrlight7 to the page address. A small
    panel then jumps to each spot, forces every trigger and plays each
    game directly.
 
@@ -30,7 +30,7 @@ function st(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catc
 function put(s){try{localStorage.setItem(STORE,JSON.stringify(s));}catch(e){}}
 function foundCount(){const f=st().found||{};return ORDER.filter(id=>f[id]).length;}
 
-const TEST=!!window.MQP_TEST||/[?&]passages=show\b/.test(location.search);
+const TEST=!!window.MQP_TEST||/[?&]zl=starrlight7\b/.test(location.search);
 
 const PASSAGES={
   vault:{name:'ZORBO’S ECHO VAULT',short:'ECHO VAULT',icon:'🃏',game:'match'},
@@ -641,7 +641,7 @@ window.openCharacterScreen=function(returnTo){
   renderPassageList();
 };
 
-/* ── Teacher test mode (?passages=show) ── */
+/* ── Teacher test mode (?zl=starrlight7) ── */
 function teleport(zid,r,c,face){
   stopGame();
   save.zone=zid;save.py=r;save.px=c;
