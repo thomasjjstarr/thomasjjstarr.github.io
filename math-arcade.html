@@ -149,7 +149,9 @@ const BADGES={
   speed_demon:{name:'SPEED DEMON',icon:'⚡'},
   streak_10:{name:'10 STREAK',icon:'🔥'},
   all_games:{name:'ARCADE EXPLORER',icon:'🕹️'},
-  level_ace:{name:'REACHED ACE',icon:'🎖️'}
+  level_ace:{name:'REACHED ACE',icon:'🎖️'},
+  secret_passage:{name:'SECRET SEEKER',icon:'🔦',hidden:true},  // hidden badges: shown only once earned
+  all_passages:{name:'MASTER EXPLORER',icon:'🗺️',hidden:true}
 };
 function getXP(){try{return JSON.parse(localStorage.getItem('ccaXP')||'{"xp":0}')}catch{return{xp:0}}}
 function levelFor(xp){let lv=LEVELS[0],next=null;for(let i=0;i<LEVELS.length;i++){if(xp>=LEVELS[i].xp)lv=LEVELS[i];else{next=LEVELS[i];break;}}return{lv,next};}
@@ -171,6 +173,7 @@ const earned=getBadges();
 const shelf=document.getElementById('badge-shelf');
 Object.entries(BADGES).forEach(([id,b])=>{
   const has=earned.includes(id);
+  if(b.hidden&&!has)return;
   shelf.innerHTML+=`<div class="badge-slot${has?'':' locked'}"><span class="badge-icon">${b.icon}</span><span class="badge-name">${has?b.name:'???'}</span></div>`;
 });
 

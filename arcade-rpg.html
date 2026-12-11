@@ -1520,6 +1520,7 @@ function renderCastle(){
     }
   }
   drawMovers(camX,camY,now);
+  if(typeof window.mqpDraw==='function')window.mqpDraw(camX,camY,now); // hidden passages (arcade-castle-passages.js)
   updateWorldFx(dt,now);
   drawWorldFx(camX,camY);
 
@@ -2777,5 +2778,6 @@ function goHome(){clearInterval(battleTimer);clearInterval(speedTimer);speedLive
 renderHome();
 </script>
 <script src="arcade-castle-story.js"></script>
+<script src="arcade-castle-passages.js"></script>
 </body>
 </html>
