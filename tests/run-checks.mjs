@@ -12,7 +12,7 @@
 
   Nothing here is published: _config.yml keeps tests/ off the live site.
 */
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM, ResourceLoader, VirtualConsole } from 'jsdom';
@@ -59,9 +59,9 @@ for (const f of files) {
     check(f + ': scripts load only from this site', outside.length === 0, outside.join(', '));
     const missing = scriptSrcs.filter(u => !/^(https?:)?\/\//i.test(u) && !existsSync(join(ROOT, u.split(/[?#]/)[0])));
     check(f + ': every local script file exists', missing.length === 0, missing.join(', '));
-    const links = [...s.matchAll(/<link[^>]*\bhref\s*=\s*["']([^"']+)["']/gi)].map(m => m[1])
-      .filter(u => /^(https?:)?\/\//i.test(u) && !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u));
-    check(f + ': no outside stylesheets or links in <head> besides Google Fonts', links.length === 0, links.join(', '));
+    const links = [...s.matchAll(/<link[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi)]
+      .filter(m => !/rel\s*=\s*["']canonical["']/i.test(m[0])).map(m => m[1]).filter(u => /^(https?:)?\/\//i.test(u));
+    check(f + ': no outside stylesheets, fonts or preloads', links.length === 0, links.join(', '));
     const frames = s.match(/<(iframe|embed|object)\b/gi) || [];
     check(f + ': no iframes or embeds', frames.length === 0, frames.join(', '));
     const forms = s.match(/<form\b[^>]*\baction\s*=/gi) || [];
@@ -82,6 +82,41 @@ const studentPages = ARCADE_PAGES.filter(f => f !== 'arcade-rpg.html');
 check('test link value is not shown on student pages', studentPages.every(f => !visible(src[f]).includes('starrlight7')));
 const allSrc = Object.values(src).join('\n');
 for (const k of STORAGE_KEYS) check('saved progress key still used: ' + k, allSrc.includes(k));
+
+// ── 1b. Whole site: nothing loads fonts or scripts from another site ──
+section('Whole site loads fonts and scripts only from itself');
+{
+  const pages = readdirSync(ROOT).filter(f => f.endsWith('.html'));
+  const outside = u => /^(https?:)?\/\//i.test(u);
+  for (const f of pages) {
+    const s = read(f);
+    const scripts = [...s.matchAll(/<script[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)].map(m => m[1]).filter(outside);
+    const sheets = [...s.matchAll(/<link[^>]*>/gi)].map(m => m[0])
+      .filter(t => /rel\s*=\s*["'][^"']*(stylesheet|preload|preconnect|dns-prefetch|modulepreload)/i.test(t))
+      .map(t => (t.match(/href\s*=\s*["']([^"']+)["']/i) || [])[1] || '').filter(outside);
+    const cssUrls = [...s.matchAll(/(@import\s+(?:url\()?|url\()\s*["']?([^"')\s;]+)/gi)].map(m => m[2]).filter(outside);
+    const fontHosts = s.match(/fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit\.net|fonts\.bunny\.net|fast\.fonts\.net|use\.fontawesome\.com/gi) || [];
+    check(f + ': no outside scripts, stylesheets or fonts', scripts.length + sheets.length + cssUrls.length + fontHosts.length === 0,
+      [...scripts, ...sheets, ...cssUrls, ...new Set(fontHosts)].join(', '));
+    const localSheets = [...s.matchAll(/<link[^>]*rel\s*=\s*["']stylesheet["'][^>]*>/gi)].map(m => (m[0].match(/href\s*=\s*["']([^"']+)["']/i) || [])[1]).filter(u => u && !outside(u));
+    const missing = localSheets.filter(u => !existsSync(join(ROOT, u.split(/[?#]/)[0])));
+    check(f + ': its stylesheets exist', missing.length === 0, missing.join(', '));
+  }
+  for (const css of readdirSync(join(ROOT, 'fonts')).filter(f => f.endsWith('.css'))) {
+    const s = read('fonts/' + css);
+    const urls = [...s.matchAll(/url\(\s*["']?([^"')]+)/g)].map(m => m[1]);
+    check(`fonts/${css}: every font file is on this site`, urls.length > 0 && urls.every(u => !outside(u) && existsSync(join(ROOT, 'fonts', u))),
+      urls.filter(u => outside(u) || !existsSync(join(ROOT, 'fonts', u))).join(', '));
+  }
+  // every font family the pages ask for is declared in our font files
+  const declared = new Set();
+  for (const css of readdirSync(join(ROOT, 'fonts')).filter(f => f.endsWith('.css')))
+    for (const m of read('fonts/' + css).matchAll(/font-family:\s*'([^']+)'/g)) declared.add(m[1]);
+  const wanted = new Set();
+  for (const f of [...pages, ...ARCADE_SCRIPTS])
+    for (const m of read(f).matchAll(/'(Press Start 2P|Outfit|Cormorant Garamond)'/g)) wanted.add(m[1]);
+  check('every web font the pages use is self-hosted', [...wanted].every(w => declared.has(w)), [...wanted].filter(w => !declared.has(w)).join(', '));
+}
 
 // ── browser helpers ──
 class LocalOnly extends ResourceLoader {

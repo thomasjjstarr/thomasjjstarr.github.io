@@ -16,10 +16,11 @@ step, no framework, no package.json at the top level.
    fingerprinting, `fetch`/`XMLHttpRequest`/`sendBeacon`/WebSocket calls to any
    server, or anything that sends data off the device. Progress lives only in
    the browser's `localStorage`.
-3. **No outside scripts.** Every `<script src>` must point to a file in this
-   repo. The only outside resource allowed today is the Google Fonts stylesheet
-   that the pages already load. Don't add new ones (CDNs, embeds, iframes,
-   pixels, widgets).
+3. **No outside scripts or fonts.** Every `<script src>`, stylesheet and font
+   must load from this repo. Fonts are self-hosted in `fonts/` (no Google Fonts
+   or other font service). Don't add outside resources (CDNs, font services,
+   embeds, iframes, pixels, widgets). To add a font or weight, download its
+   files into `fonts/`, add `@font-face` rules there, and keep `fonts/OFL.txt`.
 4. **Keep it original.** No Nintendo (or other company) names, characters, art,
    music, sound effects or exact lines. Mario-style ideas are fine only in our
    own words and our own art (for example, the "other castle" wink).
@@ -53,6 +54,7 @@ step, no framework, no package.json at the top level.
 | `arcade-castle-passages.js` | Castle hidden passages and their three mini games; teacher test panel |
 | `arcade-art.js` | Shared pixel icons and the reacting alien (all arcade pages) |
 | `arcade-fx.js` | Shared visual effects for the drill games, menus and Blaster (visual only, no storage) |
+| `fonts/` | Self-hosted fonts: `arcade.css` (Press Start 2P, Outfit) for arcade pages, `portfolio.css` (Cormorant Garamond, Outfit) for portfolio pages, woff2 files, `OFL.txt` license |
 | `Rise360-Math/` | Exported Rise 360 course; don't edit by hand |
 | `tests/` | Saved checks (not published; see below) |
 | `_config.yml` | Keeps `CLAUDE.md` and `tests/` off the published site |
