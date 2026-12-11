@@ -89,6 +89,9 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 .dpad-down{grid-column:2;grid-row:3}
 .dpad-left{grid-column:1;grid-row:2}
 .dpad-right{grid-column:3;grid-row:2}
+/* the centre of the D-pad is the JUMP button */
+.dpad-jump{font-family:'Press Start 2P',monospace;font-size:7px;letter-spacing:.5px;color:var(--gold);border-color:rgba(255,217,102,.55);box-shadow:inset 0 0 8px rgba(255,217,102,.18);touch-action:manipulation}
+.dpad-jump:active{background:var(--gold);color:var(--navy)}
 .dpad-hint{font-family:'Press Start 2P',monospace;font-size:6px;color:var(--dim);text-align:center;line-height:1.6}
 
 /* ══ DOOR PROMPT ══ */
@@ -251,6 +254,23 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 .scroll-entry-text{font-family:'Outfit',sans-serif;font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
 #speed-play{width:100%}
 
+/* ══ TITLE SCENE (animated banner on the title page) ══ */
+.title-stage{position:relative;flex-shrink:0;border:2px solid var(--accent);border-radius:4px;overflow:hidden;background:#0a0a1a;box-shadow:0 0 24px rgba(255,85,85,.25)}
+#title-canvas{display:block;width:100%;height:190px;image-rendering:pixelated}
+.title-stage .game-title{position:absolute;left:0;right:0;top:12px;padding:0;pointer-events:none;animation:titleGlow 2.8s ease-in-out infinite}
+.t-top{display:block;font-size:.6em;color:var(--gold);text-shadow:0 0 12px var(--gold),2px 2px 0 #000;letter-spacing:.14em;margin-bottom:2px}
+.t-main{display:block;text-shadow:0 0 18px var(--accent),3px 3px 0 #000}
+.t-main span{display:inline-block;animation:titleWave 2.6s ease-in-out infinite}
+@keyframes titleWave{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-6px)}40%{transform:translateY(1px)}}
+@keyframes titleGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+.btn-start{animation:startPulse 1.8s ease-in-out infinite}
+@keyframes startPulse{0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(255,85,85,.35)}50%{transform:scale(1.025);box-shadow:0 0 32px rgba(255,85,85,.7)}}
+.btn-start:active{animation:none;transform:scale(.97)}
+#intro-text.fresh{animation:introIn .9s ease-out both}
+@keyframes introIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#app[data-zone="courtyard"] .title-stage{border-color:#6fdc5a;box-shadow:0 0 24px rgba(111,220,90,.25)}
+@media (prefers-reduced-motion:reduce){.t-main span,.title-stage .game-title,.btn-start,#intro-text.fresh{animation:none}}
+
 /* ══ POLISH: transitions, battle stage, effects ══ */
 .screen.active{animation:screenIn .28s ease-out}
 @keyframes screenIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
@@ -285,7 +305,10 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 
   <!-- HOME -->
   <div id="screen-home" class="screen active scrollable">
-    <div class="game-title">MATH QUEST:<br>THE CASTLE</div>
+    <div class="title-stage" id="title-stage">
+      <canvas id="title-canvas" aria-hidden="true"></canvas>
+      <div class="game-title"><span class="t-top">MATH QUEST:</span><span class="t-main" id="title-main">THE CASTLE</span></div>
+    </div>
     <p class="intro-text" id="intro-text">EXPLORE A HAUNTED CASTLE!<br>WALK INTO MONSTERS TO FIGHT.<br>SOLVE PROBLEMS TO OPEN DOORS.<br>FIND CHESTS. REACH THE THRONE.<br>DEFEAT THE DRAGON KING!</p>
 
     <div class="char-panel">
@@ -362,11 +385,11 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
       </div>
     </div>
     <div class="dpad-wrap">
-      <p class="dpad-hint" style="margin-right:6px">ARROW<br>KEYS OR<br>TAP<br>D-PAD</p>
+      <p class="dpad-hint" style="margin-right:6px">ARROWS<br>TO MOVE<br><br>SPACE<br>TO JUMP</p>
       <div class="dpad">
         <div class="dpad-btn dpad-up" onclick="tryMove(0,-1)">▲</div>
         <div class="dpad-btn dpad-left" onclick="tryMove(-1,0)">◀</div>
-        <div class="dpad-btn dpad-mid">🧭</div>
+        <div class="dpad-btn dpad-mid dpad-jump" onclick="heroJump()" title="Jump (Space)">JUMP</div>
         <div class="dpad-btn dpad-right" onclick="tryMove(1,0)">▶</div>
         <div class="dpad-btn dpad-down" onclick="tryMove(0,1)">▼</div>
       </div>
@@ -529,15 +552,23 @@ const ZONES={
     grid:[
 "#############","###...G...###","###.....K.###","###.8.....###","###.......###",
 "######.######","######D######","##.........##","##.7.....C.##","##.........##",
-"######.######","######.######","###........##","###.C...6..##","###........##",
+"######.######","######^######","###........##","###.C...6..##","###........##",
 "######.######","######D######","#.....C.....#","#.........5.#","#.4.........#",
-"#...........#","######.######","######.######","####........#","####.....3C.#",
+"#...........#","######.######","######^######","####........#","####.....3C.#",
 "####........#","######.######","######D######","#.........###","#.C....2..###",
 "#.........###","######.######","######.######","##.........##","##.1.......##",
-"##.........##","######.######","######.######","###.......###","###.......###",
+"##.........##","######.######","######^######","###.......###","###.......###",
 "###...@...###"
     ],
     start:[40,6],
+    // Obstacles: '^' spike traps (jump over them) and rolling boulders that roll back and forth along a row (dodge or jump them)
+    hazardName:'SPIKES', moverKind:'boulder', moverName:'BOULDER', moverDmg:3,
+    movers:[
+      {row:33,from:2,to:10,ms:520,phase:0},
+      {row:20,from:1,to:11,ms:420,phase:3},
+      {row:18,from:1,to:9,ms:360,phase:9},
+      {row:9,from:2,to:10,ms:340,phase:5}
+    ],
     monsters:{
       '1':{name:'Slime',img:'slime',hp:25,atk:3,def:0,ops:['add','sub'],range:8,time:8,weak:'fire',resist:'frost',tier:1},
       '2':{name:'Giant Rat',img:'rat',hp:32,atk:4,def:1,ops:['add','sub'],range:12,time:7.5,weak:'lightning',resist:'stone',tier:2},
@@ -563,7 +594,7 @@ const ZONES={
     speedOps:['add','sub','mult'], speedMax:10,
     battleLabel:'A MONSTER BLOCKS YOUR PATH',
     secretMsg:'✨ YOU HEAR STONE CRACKING NEARBY... FIND THE SECRET!',
-    intro:'THE FOUR ELEMENTAL KEYS ARE LOST!<br>EXPLORE THE HAUNTED CASTLE.<br>WALK INTO MONSTERS TO FIGHT.<br>SOLVE PROBLEMS TO OPEN DOORS.<br>DEFEAT THE DRAGON KING!',
+    intro:'THE FOUR ELEMENTAL KEYS ARE LOST!<br>EXPLORE THE HAUNTED CASTLE.<br>WALK INTO MONSTERS TO FIGHT.<br>SOLVE PROBLEMS TO OPEN DOORS.<br>JUMP THE SPIKES, DODGE THE BOULDERS.<br>DEFEAT THE DRAGON KING!',
     introAfter:'THE FIRE KEY IS YOURS!<br>THE ROYAL GATE BEHIND THE THRONE<br>LEADS OUT TO THE COURTYARD.',
     secrets:[
       {pos:[34,1],type:'treasure',scroll:{title:'The Lost Keys',text:'Long ago, four Elemental Keys of Fire, Stone, Frost, and Lightning sealed the castle gates. When the Dragon King came, the keys were scattered across the kingdom. Find all four, and the kingdom will be free!'}},
@@ -578,23 +609,23 @@ const ZONES={
 "#TTT####..F..####TTT#",
 "#T.................T#",
 "#..~~.....S.....~~..#",
-"#..~~...........~~C.#",
+"#..~~..x.....x..~~C.#",
 "#T.................T#",
 "##########D##########",
 "#T........h........T#",
 "#.......~~~~~....g..#",
-"#.......~~~~~.......#",
+"#..x....~~~~~...x...#",
 "#..C....~~~~~.......#",
 "#T.................T#",
 "##########D##########",
 "#T..T..T..f..T..T..T#",
 "#...................#",
 "#.T..T..e..T..T..T..#",
-"#.....d.........C...#",
+"#.....d...x.....C...#",
 "#T..T..T.....T..T..T#",
 "##########D##########",
 "#.........c.........#",
-"#.a.....###.....b...#",
+"#.a..x..###..x..b...#",
 "#.......###......C..#",
 "#T.................T#",
 "#...................#",
@@ -602,6 +633,13 @@ const ZONES={
 "#####################"
     ],
     start:[23,10],
+    // Obstacles: 'x' thorn bushes (jump over them) and rolling logs (dodge or jump them)
+    hazardName:'THORNS', moverKind:'log', moverName:'LOG', moverDmg:4,
+    movers:[
+      {row:22,from:2,to:18,ms:300,phase:4},
+      {row:14,from:1,to:19,ms:280,phase:0},
+      {row:11,from:2,to:18,ms:260,phase:11}
+    ],
     monsters:{
       'a':{name:'Thorn Slime',img:'slime',filter:'hue-rotate(75deg) saturate(1.6)',proj:'#9be15d',flavor:'The Thorn Slime flings thorns!',hp:70,atk:12,def:5,ops:['add','sub','mult'],range:10,time:7,weak:'fire',resist:'lightning',tier:8},
       'b':{name:'Wild Boar',img:'rat',filter:'sepia(.7) hue-rotate(-25deg) saturate(1.8) brightness(.9)',proj:'#b5763a',flavor:'The Wild Boar charges!',hp:80,atk:13,def:6,ops:['add','sub','mult'],range:10,time:7,weak:'stone',resist:'fire',tier:8},
@@ -628,7 +666,7 @@ const ZONES={
     speedOps:['add','sub','mult','div'], speedMax:12,
     battleLabel:'A WILD BEAST APPEARS',
     secretMsg:'✨ THE HEDGES RUSTLE... A HIDDEN PATH OPENED NEARBY!',
-    intro:'THE COURTYARD!<br>OUT HERE, THE WIND CHOOSES<br>YOUR ELEMENT EACH TURN.<br>FIND HIDDEN SECRETS.<br>DEFEAT THE STONE GARGOYLE!',
+    intro:'THE COURTYARD!<br>OUT HERE, THE WIND CHOOSES<br>YOUR ELEMENT EACH TURN.<br>HOP THE THORNS, DODGE THE LOGS.<br>FIND HIDDEN SECRETS.<br>DEFEAT THE STONE GARGOYLE!',
     introAfter:'THE STONE KEY IS YOURS!<br>THE DARK FOREST GATE<br>OPENS SOON...',
     secrets:[
       {pos:[20,9],type:'speed',scroll:{title:'Division Is Backwards Multiplying',text:'To solve 56 ÷ 8, ask yourself: 8 times what makes 56? If you know 8 × 7 = 56, then you know 56 ÷ 8 = 7.'}},
@@ -741,6 +779,7 @@ function newSave(){
     gear:{weapon:null,armor:null,charm:null},
     defeated:[], opened:[], looted:[],
     keys:[], revealed:[], secrets:[], sinceSecret:0,
+    hops:[], tips:[],  // obstacles: first jumps that earned XP, and how-to tips already shown
     complete:false  // true once the castle (Dragon King) is conquered; read by the arcade hub
   };
 }
@@ -882,6 +921,230 @@ function tileAt(r,c){
 }
 function isSolid(t){return t==='#'||t==='T'||t==='~';}
 
+/* ══════════════════════════════════════════
+   OBSTACLES
+   • Spike traps '^' (castle) and thorn bushes 'x' (courtyard) sit still: walking into one
+     hurts a little and you stay put. JUMP over them instead.
+   • Rolling boulders (castle) and logs (courtyard) roll back and forth along a row.
+     Wait for a gap and step past, or JUMP over one. Getting hit knocks you back.
+   Obstacle hits are gentle: a few HP, never below 1 HP, then a short safe moment.
+══════════════════════════════════════════ */
+const HAZARD_TILES={'^':{dmg:2,msg:'OUCH, SPIKES!'},'x':{dmg:3,msg:'OUCH, THORNS!'}};
+function isHazard(t){return !!HAZARD_TILES[t];}
+const JUMP_MS=340, SAFE_MS=1300;
+let heroDir={dx:0,dy:-1}, lastTile=null, invulnUntil=0, jumpStart=-1e9, jumpUntil=0, hurtFlashT=-1e9;
+
+// A mover rolls back and forth along one row: {row, from, to, ms per tile, phase}.
+// Its position is worked out from the clock, so it keeps rolling smoothly in real time.
+function moverPos(m,now){
+  const n=m.to-m.from, P=2*n;
+  const s=(((now/m.ms)+(m.phase||0))%P+P)%P;
+  const idx=s<=n?s:P-s;
+  return {r:m.row, c:m.from+idx, dir:s<n?1:-1, idx};
+}
+function moverAt(r,c,now){
+  for(let i=0;i<(zone.movers||[]).length;i++){
+    const m=zone.movers[i], p=moverPos(m,now);
+    if(p.r===r&&Math.round(p.c)===c)return {m,i,p};
+  }
+  return null;
+}
+// Can the hero sail over this tile mid-jump? (not walls, trees, water, closed doors, gates or monsters)
+function canJumpOver(r,c){
+  const t=tileAt(r,c);
+  if(isSolid(t))return false;
+  if(zone.gates&&zone.gates[t])return false;
+  if(t==='D'&&!isDoorOpen(r,c))return false;
+  if(zone.monsters[t]&&!isMonsterDefeated(r,c))return false;
+  return true;
+}
+// Can the hero stand here? (same as above, minus obstacles; chests only if allowed)
+function canStand(r,c,allowChest){
+  if(!canJumpOver(r,c))return false;
+  const t=tileAt(r,c);
+  if(isHazard(t))return false;
+  if(t==='C'&&!isChestLooted(r,c)&&!allowChest)return false;
+  return true;
+}
+function exploreActive(){return exploring&&document.getElementById('screen-explore').classList.contains('active')&&!overlayOpen()&&!document.getElementById('cs-overlay');}
+let obstaclesPaused=true;
+function grantSafeMoment(ms){invulnUntil=Math.max(invulnUntil,nowMs()+(ms||SAFE_MS));}
+
+function hurtHero(dmg,msg){
+  const now=nowMs();
+  const before=save.hp;
+  save.hp=Math.max(1,save.hp-dmg); // obstacles never knock you out
+  invulnUntil=now+SAFE_MS;
+  hurtFlashT=now;
+  saveSave(save);
+  updateExploreHUD();
+  sndMonsterHit();
+  const app=document.getElementById('app');
+  app.classList.remove('shake');void app.offsetWidth;app.classList.add('shake');
+  setTimeout(()=>app.classList.remove('shake'),320);
+  const lost=before-save.hp;
+  showMsg(msg+(lost>0?(' -'+lost+' HP'):''),2400);
+}
+
+function moverHitMsg(){return 'BONK! THE '+zone.moverName+' GOT YOU. WAIT FOR A GAP, OR JUMP IT!';}
+
+// Each frame while exploring: did a boulder or log roll into the hero?
+function updateObstacles(now){
+  if(!exploreActive()){obstaclesPaused=true;return;}
+  if(obstaclesPaused){obstaclesPaused=false;grantSafeMoment();return;}
+  if(now<jumpUntil||now<invulnUntil)return;
+  const hit=moverAt(save.py,save.px,now);
+  if(!hit)return;
+  // knock the hero back off the track: to where they came from, else to the side
+  const r=save.py,c=save.px, opts=[];
+  if(lastTile&&Math.abs(lastTile.r-r)+Math.abs(lastTile.c-c)===1)opts.push([lastTile.r,lastTile.c]);
+  opts.push([r+1,c],[r-1,c],[r,c+1],[r,c-1]);
+  for(const [nr,nc] of opts){
+    if(canStand(nr,nc,false)&&!moverAt(nr,nc,now)){save.py=nr;save.px=nc;break;}
+  }
+  lastTile=null;
+  hurtHero(zone.moverDmg||3,moverHitMsg());
+}
+
+function sndJump(){beep(420,0.05,'square',0.05);setTimeout(()=>beep(640,0.06,'square',0.05),45);setTimeout(()=>beep(900,0.05,'triangle',0.04),95);}
+function sndLand(){beep(180,0.05,'triangle',0.05);}
+
+// JUMP: hop two tiles the way the hero is facing, over spikes, thorns, boulders, logs or plain floor.
+// If the far tile is blocked, hop one tile (when that tile is safe), or just hop in place.
+function heroJump(){
+  if(!exploreActive())return;
+  const now=nowMs();
+  if(now<jumpUntil)return;
+  const {dx,dy}=heroDir, r=save.py, c=save.px;
+  const mr=r+dy, mc=c+dx, lr=r+2*dy, lc=c+2*dx;
+  let dest=null, over=null;
+  if(canJumpOver(mr,mc)){
+    if(canStand(lr,lc,true)){dest=[lr,lc];over=[mr,mc];}
+    else if(canStand(mr,mc,true))dest=[mr,mc];
+  }
+  const leapt=over?moverAt(over[0],over[1],now):null;
+  jumpStart=now; jumpUntil=now+JUMP_MS;
+  sndJump();
+  if(dest){
+    lastTile={r,c};
+    tween.nextDur=JUMP_MS;
+    save.py=dest[0]; save.px=dest[1];
+    saveSave(save);
+  }
+  setTimeout(()=>landJump(dest,over,leapt),JUMP_MS);
+}
+function landJump(dest,over,leapt){
+  if(!exploring||!document.getElementById('screen-explore').classList.contains('active'))return;
+  sndLand();
+  spawnDust(save.px,save.py);
+  if(!dest)return;
+  let reward=0, msg='';
+  if(over){
+    const ot=tileAt(over[0],over[1]);
+    if(isHazard(ot)){
+      const k=tileKey(over[0],over[1]);
+      if(!save.hops.includes(k)){save.hops.push(k);reward+=3;msg='NICE JUMP!';}
+    }else if(leapt){
+      const k='mover:'+zone.id+':'+leapt.i;
+      if(!save.hops.includes(k)){save.hops.push(k);reward+=3;msg='WHOOSH! RIGHT OVER THE '+zone.moverName+'!';}
+    }
+  }
+  if(reward){
+    const x=getXP();x.xp+=reward;saveXP(x);
+    saveSave(save);updateExploreHUD();
+    beep(1100,0.08,'square',0.05);
+    showMsg(msg+' +'+reward+' XP',1800);
+  }
+  const t=tileAt(dest[0],dest[1]);
+  if(t==='C'&&!isChestLooted(dest[0],dest[1])){openChest(dest[0],dest[1]);return;}
+  obstacleTips();
+}
+
+// One-time how-to tips the first time the hero walks up to each kind of obstacle.
+function obstacleTips(){
+  if(!save.tips)save.tips=[];
+  const r=save.py,c=save.px, near=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]];
+  for(const [nr,nc] of near){
+    const t=tileAt(nr,nc);
+    if(isHazard(t)&&!save.tips.includes('jump:'+t)){
+      save.tips.push('jump:'+t);saveSave(save);
+      showMsg(zone.hazardName+' AHEAD! FACE THEM AND TAP JUMP (OR PRESS SPACE) TO HOP OVER.',4200);
+      return;
+    }
+  }
+  const kind=zone.moverKind;
+  if(kind&&!save.tips.includes('dodge:'+kind)){
+    const onTrack=(zone.movers||[]).some(m=>Math.abs(m.row-r)<=1&&c>=m.from&&c<=m.to);
+    if(onTrack){
+      save.tips.push('dodge:'+kind);saveSave(save);
+      showMsg('LOOK OUT, A ROLLING '+zone.moverName+'! WAIT FOR A GAP, OR JUMP OVER IT.',4200);
+    }
+  }
+}
+
+/* obstacle art */
+function drawHazard(t,r,c,sx,sy,now){
+  if(t==='^'){ // spike trap: dark pit with steel spikes
+    ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(sx+3,sy+3,TILE-6,TILE-6);
+    ctx.strokeStyle='rgba(120,110,150,.6)';ctx.lineWidth=1;ctx.strokeRect(sx+3.5,sy+3.5,TILE-7,TILE-7);
+    const glint=0.5+0.5*Math.sin(now/300+c);
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+      const x=sx+7+i*9, y=sy+9+j*8;
+      ctx.fillStyle='#8e93a8';
+      ctx.beginPath();ctx.moveTo(x-3.5,y+4);ctx.lineTo(x,y-4);ctx.lineTo(x+3.5,y+4);ctx.closePath();ctx.fill();
+      ctx.fillStyle='rgba(235,240,255,'+(0.35+0.5*glint)+')';
+      ctx.fillRect(x-1,y-3,1,4);
+    }
+    return;
+  }
+  if(t==='x'){ // thorn bush
+    ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(sx+TILE/2,sy+TILE-5,12,4,0,0,6.283);ctx.fill();
+    ctx.fillStyle='#2c5a24';
+    ctx.beginPath();ctx.arc(sx+10,sy+19,8,0,6.283);ctx.arc(sx+22,sy+19,8,0,6.283);ctx.arc(sx+16,sy+12,8,0,6.283);ctx.fill();
+    ctx.strokeStyle='#d8c08a';ctx.lineWidth=1.4;
+    const th=[[4,16,-1,0],[28,16,1,0],[16,4,0,-1],[8,8,-.7,-.7],[24,8,.7,-.7],[6,25,-.7,.7],[26,25,.7,.7],[16,20,0,1]];
+    ctx.beginPath();
+    for(const [x,y,ux,uy] of th){ctx.moveTo(sx+x,sy+y);ctx.lineTo(sx+x+ux*4,sy+y+uy*4);}
+    ctx.stroke();
+    ctx.fillStyle='rgba(150,230,120,.25)';ctx.beginPath();ctx.arc(sx+13,sy+9,3,0,6.283);ctx.fill();
+  }
+}
+function drawMovers(camX,camY,now){
+  for(const m of (zone.movers||[])){
+    const p=moverPos(m,now);
+    const sx=p.c*TILE-camX, sy=p.r*TILE-camY;
+    if(sx<-TILE||sx>canvasW+TILE||sy<-TILE||sy>canvasH+TILE)continue;
+    const cx=sx+TILE/2, cy=sy+TILE/2;
+    drawShadow(cx,sy+TILE-4,12);
+    ctx.save();
+    ctx.translate(cx,cy-2);
+    if(zone.moverKind==='log'){
+      // a log standing across the path, rolling sideways: bark stripes slide as it rolls
+      const w=16,h=28;
+      ctx.fillStyle='#7a4a24';ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(-w/2,-h/2,w,h,6);else ctx.rect(-w/2,-h/2,w,h);
+      ctx.fill();
+      ctx.save();ctx.beginPath();ctx.rect(-w/2,-h/2,w,h);ctx.clip();
+      ctx.fillStyle='#5a3416';
+      const off=((p.idx*TILE)%8+8)%8*p.dir;
+      for(let k=-2;k<4;k++)ctx.fillRect(-w/2+((k*8+off)%24+24)%24-4,-h/2,2,h);
+      ctx.restore();
+      ctx.fillStyle='#c99a5e';ctx.beginPath();ctx.ellipse(0,-h/2+3,w/2-1,3,0,0,6.283);ctx.fill();
+      ctx.strokeStyle='#8a5c2c';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,-h/2+3,w/4,1.5,0,0,6.283);ctx.stroke();
+    }else{
+      // a round boulder that spins as it rolls
+      ctx.rotate(p.idx*1.6);
+      ctx.fillStyle='#6f6a78';ctx.beginPath();ctx.arc(0,0,12,0,6.283);ctx.fill();
+      ctx.fillStyle='#55505e';
+      ctx.beginPath();ctx.arc(-4,3,3,0,6.283);ctx.arc(5,-2,2.4,0,6.283);ctx.arc(2,6,1.8,0,6.283);ctx.fill();
+      ctx.rotate(-p.idx*1.6);
+      ctx.fillStyle='rgba(220,215,240,.28)';ctx.beginPath();ctx.arc(-4,-5,4.5,0,6.283);ctx.fill();
+      ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,12,0,6.283);ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
 /* ══ TILE ART (castle uses pixel sprites; courtyard is drawn procedurally) ══ */
 function imgReady(k){const im=SPRITE_IMG[k];return (im&&im.complete&&im.naturalWidth>0)?im:null;}
 function hash2(r,c){let h=Math.imul(r+101,73856093)^Math.imul(c+313,19349663);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;}
@@ -1015,14 +1278,15 @@ function drawSecretCrack(sx,sy,now){
    POLISH PASS: smooth movement, lighting, depth, particles
 ══════════════════════════════════════════ */
 const MOVE_MS=130;
-const tween={fx:0,fy:0,tx:0,ty:0,t0:0,init:false,facing:1};
+const tween={fx:0,fy:0,tx:0,ty:0,t0:0,init:false,facing:1,dur:MOVE_MS,nextDur:0,isJump:false};
 let lastFrameT=0;
 function heroVisual(now){
-  if(!tween.init||Math.abs(save.px-tween.tx)+Math.abs(save.py-tween.ty)>1.5){
-    tween.fx=tween.tx=save.px; tween.fy=tween.ty=save.py; tween.t0=now-MOVE_MS; tween.init=true;
+  if(!tween.init||Math.abs(save.px-tween.tx)+Math.abs(save.py-tween.ty)>2.5){
+    tween.fx=tween.tx=save.px; tween.fy=tween.ty=save.py; tween.t0=now-MOVE_MS; tween.dur=MOVE_MS; tween.isJump=false; tween.nextDur=0; tween.init=true;
   }else if(save.px!==tween.tx||save.py!==tween.ty){
     const cur=tweenPos(now);
     tween.fx=cur.x; tween.fy=cur.y;
+    tween.dur=tween.nextDur||MOVE_MS; tween.isJump=!!tween.nextDur; tween.nextDur=0;
     if(save.px!==tween.tx)tween.facing=save.px<tween.tx?-1:1;
     tween.tx=save.px; tween.ty=save.py; tween.t0=now;
     spawnDust(tween.fx,tween.fy);
@@ -1030,7 +1294,7 @@ function heroVisual(now){
   return tweenPos(now);
 }
 function tweenPos(now){
-  const k=Math.min(1,(now-tween.t0)/MOVE_MS), e=1-Math.pow(1-k,3);
+  const k=Math.min(1,(now-tween.t0)/(tween.dur||MOVE_MS)), e=tween.isJump?(1-Math.cos(k*Math.PI))/2:1-Math.pow(1-k,3);
   return {x:tween.fx+(tween.tx-tween.fx)*e, y:tween.fy+(tween.ty-tween.fy)*e, k};
 }
 
@@ -1218,6 +1482,7 @@ function renderCastle(){
         ctx.fillStyle=g;ctx.fillRect(sx,sy,TILE,12);
       }
       if(isSolid(tileAt(r,c-1))&&tileAt(r,c-1)!=='~'){const g=ctx.createLinearGradient(sx,0,sx+7,0);g.addColorStop(0,'rgba(0,0,0,.25)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(sx,sy,7,TILE);}
+      if(isHazard(t)){drawHazard(t,r,c,sx,sy,now);continue;}
       if(zone.gates&&zone.gates[t]){drawGate(t,sx,sy,now);continue;}
       if(t==='D'&&!isDoorOpen(r,c)){drawDoor(sx,sy);continue;}
       if(t==='C'&&!isChestLooted(r,c)){
@@ -1254,17 +1519,20 @@ function renderCastle(){
       ctx.restore();
     }
   }
+  drawMovers(camX,camY,now);
   updateWorldFx(dt,now);
   drawWorldFx(camX,camY);
 
   // hero: shadow, walk bob, faces the way it last moved
   const px=canvasW/2, py=canvasH/2;
-  const bob=hv.k<1?-Math.sin(hv.k*Math.PI)*3:Math.sin(now/600)*0.6;
-  drawShadow(px,py+TILE/2-4,10-(bob<0?-bob*0.6:0));
+  const jk=(now-jumpStart)/JUMP_MS;
+  const bob=(jk>=0&&jk<1)?-Math.sin(jk*Math.PI)*16:(hv.k<1?-Math.sin(hv.k*Math.PI)*3:Math.sin(now/600)*0.6);
+  drawShadow(px,py+TILE/2-4,Math.max(5,10-(bob<0?-bob*0.3:0)));
   if(!renderCastle._hero){renderCastle._hero=document.createElement('canvas');renderCastle._hero.width=TILE;renderCastle._hero.height=TILE;}
   const tmpCanvas=renderCastle._hero;
   drawHero(tmpCanvas.getContext('2d'),TILE,save.gear);
   ctx.save();
+  if(now<invulnUntil&&Math.floor(now/100)%2)ctx.globalAlpha=0.35; // blink during the safe moment after a hit
   ctx.translate(px,py-TILE/2+bob);
   ctx.scale(tween.facing,1);
   ctx.drawImage(tmpCanvas,-TILE/2,0);
@@ -1275,6 +1543,12 @@ function renderCastle(){
   updateAmbient(dt);
   drawAmbient(now);
   drawVignette(zone.theme==='castle'?0.55:0.35);
+  const hf=(now-hurtFlashT)/450;
+  if(hf>=0&&hf<1){
+    const g=ctx.createRadialGradient(canvasW/2,canvasH/2,Math.min(canvasW,canvasH)*0.25,canvasW/2,canvasH/2,Math.max(canvasW,canvasH)*0.7);
+    g.addColorStop(0,'rgba(255,30,30,0)');g.addColorStop(1,'rgba(255,30,30,'+(0.5*(1-hf))+')');
+    ctx.fillStyle=g;ctx.fillRect(0,0,canvasW,canvasH);
+  }
 }
 
 /* ══ STATE HELPERS ══ */
@@ -1297,6 +1571,10 @@ function showMsg(txt,ms){
 function overlayOpen(){return document.getElementById('door-prompt').classList.contains('show');}
 function tryMove(dx,dy){
   if(!exploring||overlayOpen())return;
+  const now=nowMs();
+  if(now<jumpUntil)return; // still in the air
+  heroDir={dx,dy};
+  if(dx)tween.facing=dx<0?-1:1;
   const nr=save.py+dy, nc=save.px+dx;
   const t=tileAt(nr,nc);
   if(t==='#'){
@@ -1308,11 +1586,18 @@ function tryMove(dx,dy){
   if(t==='D'&&!isDoorOpen(nr,nc)){openDoorPrompt(nr,nc);return;}
   const m=zone.monsters[t];
   if(m&&!isMonsterDefeated(nr,nc)){startBattle(nr,nc,t);return;}
+  if(isHazard(t)){
+    if(now<invulnUntil){sndBump();return;}
+    hurtHero(HAZARD_TILES[t].dmg,HAZARD_TILES[t].msg+' TAP JUMP TO HOP OVER.');return;
+  }
+  if(now>=invulnUntil&&moverAt(nr,nc,now)){hurtHero(zone.moverDmg||3,moverHitMsg());return;}
   // move
+  lastTile={r:save.py,c:save.px};
   save.px=nc; save.py=nr;
   saveSave(save);
   renderCastle();
-  if(t==='C'&&!isChestLooted(nr,nc))openChest(nr,nc);
+  if(t==='C'&&!isChestLooted(nr,nc)){openChest(nr,nc);return;}
+  obstacleTips();
 }
 
 document.addEventListener('keydown',e=>{
@@ -1321,6 +1606,10 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowDown'||e.key==='s'){e.preventDefault();tryMove(0,1);}
   else if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();tryMove(-1,0);}
   else if(e.key==='ArrowRight'||e.key==='d'){e.preventDefault();tryMove(1,0);}
+  else if(e.key===' '||e.key==='j'){
+    if(!document.getElementById('screen-explore').classList.contains('active'))return;
+    e.preventDefault();if(!e.repeat)heroJump();
+  }
 });
 
 document.addEventListener('keydown',e=>{
@@ -1376,6 +1665,7 @@ function travel(zid,entry,msg){
   save.hp=totalStats(save).maxHp; // a fresh area restores your HP
   saveSave(save);
   sndDoor();
+  lastTile=null; grantSafeMoment(2000);
   resizeCanvas(); renderCastle(); updateExploreHUD();
   if(msg)showMsg(msg,2800);
 }
@@ -2174,7 +2464,9 @@ function renderHome(){
   let prog='JUST STARTING';
   if(started)prog=zone.icon+' '+zone.name+' · '+zDone+'/'+zTotal+' DEFEATED';
   document.getElementById('home-progress').textContent=prog;
-  document.getElementById('intro-text').innerHTML=(zone.bossKey&&save.keys.includes(zone.bossKey))?zone.introAfter:zone.intro;
+  const introEl=document.getElementById('intro-text');
+  introEl.innerHTML=(zone.bossKey&&save.keys.includes(zone.bossKey))?zone.introAfter:zone.intro;
+  introEl.classList.remove('fresh');void introEl.offsetWidth;introEl.classList.add('fresh');
   document.getElementById('home-hp-txt').textContent=save.hp+'/'+stats.maxHp;
   document.getElementById('home-hp-fill').style.width=Math.max(0,(save.hp/stats.maxHp)*100)+'%';
   document.getElementById('home-atk').textContent=stats.atk;
@@ -2202,6 +2494,7 @@ function renderHome(){
 
   const btn=document.getElementById('start-btn');
   btn.textContent=!started?'ENTER THE CASTLE →':('RETURN TO THE '+zone.name+' →');
+  startTitleLoop();
 }
 
 function beginOrContinue(){
@@ -2305,6 +2598,150 @@ function renderCharacterScreen(){
   document.getElementById('scroll-list-label').textContent='SCROLLS FOUND '+found+'/'+total;
 }
 
+/* ══ TITLE SCENE: moonlit castle, bats, a dragon gliding past the moon,
+   and the hero running and leaping over rolling boulders ══ */
+const titleScene={running:false,heroCanvas:null,cv:null,c:null,w:0,h:0};
+function setupTitleLetters(){
+  const el=document.getElementById('title-main');
+  if(!el||el.dataset.split)return;
+  const txt=el.textContent;
+  el.innerHTML=txt.split('').map((ch,i)=>ch===' '?'<span>&nbsp;</span>':'<span style="animation-delay:'+(i*0.09).toFixed(2)+'s">'+ch+'</span>').join('');
+  el.dataset.split='1';
+}
+function sizeTitleCanvas(){
+  const cv=document.getElementById('title-canvas');
+  if(!cv)return false;
+  const rect=cv.getBoundingClientRect();
+  if(!rect.width)return false;
+  const dpr=window.devicePixelRatio||1;
+  titleScene.cv=cv; titleScene.c=cv.getContext('2d');
+  titleScene.w=rect.width; titleScene.h=rect.height||190;
+  cv.width=Math.round(titleScene.w*dpr); cv.height=Math.round(titleScene.h*dpr);
+  titleScene.c.setTransform(dpr,0,0,dpr,0,0);
+  return true;
+}
+function drawTitleScene(now){
+  const c=titleScene.c, W=titleScene.w, H=titleScene.h;
+  if(!c||!W)return;
+  const court=zone.theme==='courtyard';
+  const groundY=H-30;
+  // sky
+  const sky=c.createLinearGradient(0,0,0,groundY);
+  if(court){sky.addColorStop(0,'#0d1b3a');sky.addColorStop(1,'#2b5a4a');}
+  else{sky.addColorStop(0,'#05050f');sky.addColorStop(1,'#2a1440');}
+  c.fillStyle=sky;c.fillRect(0,0,W,H);
+  // stars
+  for(let i=0;i<46;i++){
+    const x=hash2(i,7)*W, y=hash2(i,19)*(groundY-50);
+    const tw=0.35+0.65*Math.abs(Math.sin(now/700+i*1.7));
+    c.fillStyle='rgba(255,255,255,'+(tw*0.85)+')';
+    c.fillRect(Math.round(x),Math.round(y),i%7===0?2:1,i%7===0?2:1);
+  }
+  // moon
+  const mx=W*0.82, my=48;
+  const glow=c.createRadialGradient(mx,my,6,mx,my,48);
+  glow.addColorStop(0,'rgba(255,240,200,.45)');glow.addColorStop(1,'rgba(255,240,200,0)');
+  c.fillStyle=glow;c.fillRect(mx-50,my-50,100,100);
+  c.fillStyle='#f6ecc8';c.beginPath();c.arc(mx,my,17,0,6.283);c.fill();
+  c.fillStyle='rgba(200,185,150,.6)';c.beginPath();c.arc(mx-5,my-4,3.5,0,6.283);c.arc(mx+6,my+5,2.5,0,6.283);c.fill();
+  // dragon gliding across the moon every 11 seconds (a shadow of the villain)
+  const dt=((now/1000)%11)/4;
+  if(dt<1){
+    const dimg=imgReady('dragon');
+    if(dimg){
+      const dx=W+40-(W+120)*dt, dy=40+Math.sin(dt*6)*8;
+      c.save();c.translate(dx,dy);
+      try{c.filter='brightness(0)';}catch(e){}
+      c.globalAlpha=0.85;c.imageSmoothingEnabled=false;
+      c.drawImage(dimg,-22,-22,44,44);
+      c.restore();
+    }
+  }
+  // castle silhouette
+  const cx=W*0.5, base=groundY;
+  c.fillStyle=court?'#18302a':'#140c22';
+  const block=(x,y,w,h)=>c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+  const crenel=(x,y,w)=>{for(let k=0;k<w;k+=8)block(x+k,y-5,5,5);};
+  block(cx-70,base-58,140,58); crenel(cx-70,base-58,140);
+  block(cx-96,base-86,30,86); crenel(cx-96,base-86,30);
+  block(cx+66,base-86,30,86); crenel(cx+66,base-86,30);
+  block(cx-18,base-104,36,46); crenel(cx-18,base-104,36);
+  c.beginPath();c.moveTo(cx-22,base-104);c.lineTo(cx,base-128);c.lineTo(cx+22,base-104);c.fill();
+  // banner on the keep
+  const flap=Math.sin(now/220)*3;
+  c.fillStyle='#ff5555';c.beginPath();c.moveTo(cx,base-128);c.lineTo(cx+16,base-124+flap*0.3);c.lineTo(cx,base-119);c.fill();
+  c.fillStyle='#6b5a7a';c.fillRect(cx-1,base-134,2,16);
+  // gate
+  c.fillStyle='#07040d';c.beginPath();c.moveTo(cx-14,base);c.lineTo(cx-14,base-20);c.arc(cx,base-20,14,Math.PI,0);c.lineTo(cx+14,base);c.fill();
+  // glowing windows
+  const wins=[[cx-86,base-70],[cx-86,base-46],[cx+76,base-70],[cx+76,base-46],[cx-6,base-90],[cx-48,base-40],[cx+38,base-40]];
+  wins.forEach(([x,y],i)=>{
+    const f=0.6+0.4*flick(now,i*2.1);
+    c.fillStyle='rgba(255,'+(170+Math.round(40*f))+',80,'+f+')';
+    block(x,y,8,11);
+  });
+  // bats
+  const bimg=imgReady('bat');
+  for(let i=0;i<3;i++){
+    const t=((now/1000+i*2.3)%7)/7;
+    const bx=-20+(W+40)*t, by=70+i*14+Math.sin(now/260+i*2)*8;
+    if(bimg){c.save();c.imageSmoothingEnabled=false;c.globalAlpha=0.9;c.drawImage(bimg,bx-9,by-9,18,18);c.restore();}
+  }
+  // ground (scrolls to show the hero running)
+  c.fillStyle=court?'#2f5f2c':'#1f1830';c.fillRect(0,groundY,W,H-groundY);
+  c.fillStyle=court?'#3f7d3a':'#2c2342';c.fillRect(0,groundY,W,3);
+  const speed=0.09, scroll=(now*speed)%24;
+  c.fillStyle=court?'rgba(20,60,20,.6)':'rgba(0,0,0,.35)';
+  for(let x=-scroll;x<W;x+=24)c.fillRect(Math.round(x),groundY+10,12,3);
+  // the hero runs in place while boulders roll in, leaping each one
+  const heroX=W*0.24, period=2600;
+  const ph=(now%period)/period;
+  const bx2=W+20-(W+60)*ph;            // boulder from right to left
+  const dist=bx2-heroX;
+  let lift=0;
+  if(dist<60&&dist>-30){const k=(60-dist)/90;lift=Math.sin(Math.min(1,k)*Math.PI)*34;}
+  // boulder
+  c.save();
+  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(bx2,groundY+2,12,4,0,0,6.283);c.fill();
+  c.translate(bx2,groundY-11);c.rotate(-now/160);
+  if(court){c.fillStyle='#7a4a24';c.beginPath();c.arc(0,0,11,0,6.283);c.fill();c.strokeStyle='#c99a5e';c.lineWidth=2;c.beginPath();c.arc(0,0,6,0,6.283);c.stroke();}
+  else{c.fillStyle='#6f6a78';c.beginPath();c.arc(0,0,11,0,6.283);c.fill();c.fillStyle='#55505e';c.beginPath();c.arc(-4,3,3,0,6.283);c.arc(5,-2,2.2,0,6.283);c.fill();}
+  c.restore();
+  // hero
+  if(!titleScene.heroCanvas){titleScene.heroCanvas=document.createElement('canvas');titleScene.heroCanvas.width=32;titleScene.heroCanvas.height=32;}
+  drawHero(titleScene.heroCanvas.getContext('2d'),32,save.gear);
+  const step=lift>0?0:Math.abs(Math.sin(now/90))*2;
+  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(heroX,groundY+2,Math.max(5,11-lift*0.15),4,0,0,6.283);c.fill();
+  c.save();c.imageSmoothingEnabled=false;
+  c.drawImage(titleScene.heroCanvas,Math.round(heroX-20),Math.round(groundY-40-lift-step),40,40);
+  c.restore();
+  // a slime bouncing near the gate
+  const simg=imgReady('slime');
+  if(simg){
+    const sb=Math.abs(Math.sin(now/300))*6;
+    c.save();c.imageSmoothingEnabled=false;
+    if(court){try{c.filter='hue-rotate(75deg) saturate(1.6)';}catch(e){}}
+    c.drawImage(simg,Math.round(W*0.72),Math.round(groundY-26-sb),26,26);
+    c.restore();
+  }
+}
+function startTitleLoop(){
+  setupTitleLetters();
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(()=>{
+    if(!sizeTitleCanvas())return;
+    drawTitleScene(nowMs());
+    if(reduce||titleScene.running)return;
+    titleScene.running=true;
+    (function loop(){
+      if(!document.getElementById('screen-home').classList.contains('active')){titleScene.running=false;return;}
+      drawTitleScene(nowMs());
+      requestAnimationFrame(loop);
+    })();
+  });
+}
+window.addEventListener('resize',()=>{if(document.getElementById('screen-home').classList.contains('active')&&sizeTitleCanvas())drawTitleScene(nowMs());});
+
 /* ══ CONTINUOUS CASTLE ANIMATION LOOP (idle monster motion while exploring) ══ */
 let castleAnimRunning=false;
 function startCastleAnimLoop(){
@@ -2312,6 +2749,7 @@ function startCastleAnimLoop(){
   castleAnimRunning=true;
   function loop(){
     if(!exploring){castleAnimRunning=false;return;}
+    updateObstacles(nowMs());
     renderCastle();
     requestAnimationFrame(loop);
   }
@@ -2325,6 +2763,7 @@ function showScreen(n){
   if(n==='explore'){
     exploring=true;
     loadSave();
+    grantSafeMoment(1500);
     requestAnimationFrame(()=>{
       resizeCanvas();
       renderCastle();

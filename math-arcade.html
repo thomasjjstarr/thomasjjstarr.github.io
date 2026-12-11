@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <meta name="theme-color" content="#0a0a1a"/>
-<title>Math Arcade — City Church Academy</title>
+<title>Math Arcade</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -14,11 +14,28 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 .stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .star{position:absolute;border-radius:50%;animation:twinkle var(--d,2s) var(--delay,0s) infinite alternate}
 @keyframes twinkle{from{opacity:0.2}to{opacity:1}}
-.arcade-header{position:relative;z-index:10;text-align:center;padding:44px 20px 28px;border-bottom:2px solid var(--gold);background:linear-gradient(180deg,rgba(10,10,26,0) 0%,rgba(10,10,26,0.8) 100%);}
-.cca-tag{font-size:9px;font-family:'Press Start 2P',monospace;color:var(--gold);letter-spacing:.12em;margin-bottom:18px;opacity:.7;}
+.arcade-header{position:relative;z-index:10;overflow:hidden;text-align:center;padding:44px 20px 28px;border-bottom:2px solid var(--gold);background:linear-gradient(180deg,rgba(10,10,26,0) 0%,rgba(10,10,26,0.8) 100%);}
 .arcade-title{font-family:'Press Start 2P',monospace;font-size:clamp(22px,5vw,44px);color:var(--gold);text-shadow:0 0 20px rgba(240,192,64,.6),0 0 40px rgba(240,192,64,.3),4px 4px 0 #7a5c00;line-height:1.4;letter-spacing:.05em;margin-bottom:10px;}
 .arcade-sub{font-size:clamp(10px,2vw,13px);font-family:'Press Start 2P',monospace;color:var(--cyan);text-shadow:0 0 10px var(--cyan);letter-spacing:.1em;animation:blink 1.4s step-end infinite;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+/* livelier title screen */
+#hub-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.arcade-header>*:not(canvas){position:relative;z-index:1}
+.title-marquee{display:inline-block;position:relative;padding:20px 34px 14px;margin-bottom:12px;border:3px solid rgba(240,192,64,.55);border-radius:12px;background:rgba(10,10,26,.55);box-shadow:0 0 26px -6px var(--gold),inset 0 0 22px -10px var(--gold);animation:marqueeIn .7s cubic-bezier(.2,1.4,.4,1) both}
+.arcade-title{margin-bottom:0}
+.arcade-title .row{display:block;white-space:nowrap}
+.arcade-title .ch{display:inline-block;animation:hubWave 2.6s ease-in-out infinite,hubShine 5.2s linear infinite;animation-delay:calc(var(--i)*.09s),calc(var(--i)*.18s)}
+@keyframes hubWave{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-10px) rotate(-4deg)}35%{transform:translateY(2px)}}
+@keyframes hubShine{0%,82%,100%{color:var(--gold)}88%{color:#fff;text-shadow:0 0 24px #fff,0 0 44px var(--gold),4px 4px 0 #7a5c00}}
+@keyframes marqueeIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.bulb{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#5a4a1a;box-shadow:none;animation:bulbChase 1.2s steps(1) infinite;animation-delay:calc(var(--b)*-.2s)}
+@keyframes bulbChase{0%{background:#fff3b0;box-shadow:0 0 8px #ffd966,0 0 14px #f0c040}33%{background:#5a4a1a;box-shadow:none}}
+.arcade-sub .coin{display:inline-block;margin-right:10px;animation:coinSpin 1.6s linear infinite}
+@keyframes coinSpin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.1)}}
+@media (prefers-reduced-motion: reduce){
+  .arcade-title .ch,.bulb,.title-marquee,.arcade-sub,.arcade-sub .coin{animation:none!important}
+  .bulb:nth-child(3n){background:#fff3b0;box-shadow:0 0 8px #ffd966}
+}
 
 .player-card{position:relative;z-index:10;max-width:840px;margin:24px auto 0;padding:0 20px;}
 .player-card-inner{background:var(--navy2);border:2px solid var(--gold);border-radius:4px;padding:18px 24px;box-shadow:0 0 20px -6px var(--gold);}
@@ -62,10 +79,12 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 </head>
 <body>
 <div class="stars" id="stars"></div>
-<header class="arcade-header">
-  <p class="cca-tag">CITY CHURCH ACADEMY</p>
-  <h1 class="arcade-title">MATH<br>ARCADE</h1>
-  <p class="arcade-sub">CHOOSE YOUR MODE</p>
+<header class="arcade-header" id="arcade-header">
+  <canvas id="hub-canvas" aria-hidden="true"></canvas>
+  <div class="title-marquee" id="title-marquee">
+    <h1 class="arcade-title" id="arcade-title" aria-label="Math Arcade">MATH<br>ARCADE</h1>
+  </div>
+  <p class="arcade-sub"><span class="coin" aria-hidden="true">🪙</span>CHOOSE YOUR MODE</p>
 </header>
 
 <div class="player-card">
@@ -107,7 +126,7 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 </div>
 
 <footer class="arcade-footer">
-  <p>© 2026 CITY CHURCH ACADEMY · MATH ARCADE</p>
+  <p>© 2026 MATH ARCADE</p>
 </footer>
 
 <script>
@@ -180,6 +199,117 @@ try{
   else if(rs.defeated&&rs.defeated.length>0)bits.push(rs.defeated.length+'/9 MONSTERS DOWN');
   if(bits.length)document.getElementById('challenge-meta').textContent=bits.join(' · ');
 }catch(e){}
+
+/* ---- livelier title screen (animation only; reads and stores nothing) ---- */
+(function(){
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // split title letters for the wave
+  const t=document.getElementById('arcade-title');
+  if(t){
+    let i=0;
+    t.innerHTML=['MATH','ARCADE'].map(w=>'<span class="row" aria-hidden="true">'+w.split('').map(c=>'<span class="ch" style="--i:'+(i++)+'">'+c+'</span>').join('')+'</span>').join('');
+  }
+  // chasing marquee bulbs around the title box
+  const mq=document.getElementById('title-marquee');
+  function placeBulbs(){
+    if(!mq) return;
+    mq.querySelectorAll('.bulb').forEach(b=>b.remove());
+    const w=mq.offsetWidth,h=mq.offsetHeight; if(!w||!h) return;
+    const per=2*(w+h), n=Math.max(16,Math.round(per/26));
+    for(let k=0;k<n;k++){
+      let d=k/n*per,x,y;
+      if(d<w){x=d;y=0}else if((d-=w)<h){x=w;y=d}else if((d-=h)<w){x=w-d;y=h}else{d-=w;x=0;y=h-d}
+      const b=document.createElement('span');b.className='bulb';b.setAttribute('aria-hidden','true');
+      b.style.left=(x/w*100)+'%';b.style.top=(y/h*100)+'%';b.style.setProperty('--b',k%6);
+      mq.appendChild(b);
+    }
+  }
+  // canvas scene behind the title
+  const cv=document.getElementById('hub-canvas'),hd=document.getElementById('arcade-header');
+  if(!cv||!cv.getContext) {placeBulbs();return;}
+  const ctx=cv.getContext('2d');
+  let W=0,H=0,dpr=1,raf=0,visible=true;
+  const SYM=['+','−','×','÷','=','7','3','9','12','%'];
+  const COLS=['#4fd0ff','#ff4fa3','#39ff14','#ffd966','#00e5ff','#ff5555'];
+  let floaters=[];
+  function size(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=hd.clientWidth;H=hd.clientHeight;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(22,Math.max(10,W/45)));
+    floaters=Array.from({length:n},(_,k)=>({x:Math.random()*W,y:Math.random()*H,v:8+Math.random()*16,s:SYM[k%SYM.length],c:COLS[k%COLS.length],z:12+Math.random()*14,ph:Math.random()*6.3,sp:.4+Math.random()*.8}));
+  }
+  function px(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
+  function ship(x,y,flip){ // small pixel spaceship
+    ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);
+    px(-10,-2,18,5,'#cfd8ff');px(-4,-6,8,4,'#4fd0ff');px(-12,-5,4,11,'#7a86c8');px(8,-1,4,3,'#ff5555');
+    const f=(Math.floor(performance.now()/80)%2)?'#ffd966':'#ff8a00';px(-16,-1,4,3,f);
+    ctx.restore();
+  }
+  function rock(x,y,r,a){
+    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#8a7a6a';ctx.beginPath();
+    for(let k=0;k<7;k++){const ang=k/7*Math.PI*2,rr=r*(k%2?0.8:1);ctx.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr);}
+    ctx.closePath();ctx.fill();ctx.fillStyle='#5f5346';ctx.fillRect(-r*.3,-r*.2,r*.35,r*.3);ctx.restore();
+  }
+  function hero(x,y,step){
+    px(x-4,y-20,8,7,'#ffd2a1');px(x-5,y-22,10,3,'#c0392b');px(x-5,y-13,10,8,'#4fd0ff');px(x+5,y-12,4,2,'#cfd8ff');
+    const l=step?2:-2;px(x-4+l,y-5,3,5,'#2c3e8f');px(x+1-l,y-5,3,5,'#2c3e8f');
+  }
+  function frame(now){
+    const t=now/1000;
+    ctx.clearRect(0,0,W,H);
+    // soft glow under the title
+    const g=ctx.createRadialGradient(W/2,H*.48,10,W/2,H*.48,Math.max(W,H)*.6);
+    g.addColorStop(0,'rgba(240,192,64,'+(0.10+0.04*Math.sin(t*1.7))+')');g.addColorStop(1,'rgba(10,10,26,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // floating math symbols
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    floaters.forEach(f=>{
+      const y=((f.y-f.v*t)%(H+40)+H+40)%(H+40)-20, x=f.x+Math.sin(t*f.sp+f.ph)*14;
+      const a=0.18+0.22*Math.max(0,Math.sin(t*f.sp*1.3+f.ph));
+      ctx.globalAlpha=a;ctx.fillStyle=f.c;ctx.shadowColor=f.c;ctx.shadowBlur=10;
+      ctx.font='700 '+Math.round(f.z)+'px "Press Start 2P", monospace';ctx.fillText(f.s,x,y);
+    });
+    ctx.globalAlpha=1;ctx.shadowBlur=0;
+    // shooting star every 6s
+    const sc=(t%6)/6; if(sc<.18){const k=sc/.18,sx=W*(.15+.7*k),sy=H*(.08+.25*k);
+      const gr=ctx.createLinearGradient(sx-60,sy-22,sx,sy);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(255,255,255,.9)');
+      ctx.strokeStyle=gr;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx-60,sy-22);ctx.lineTo(sx,sy);ctx.stroke();}
+    // spaceship crosses the top, blasting an asteroid (Blaster nod)
+    const cyc=9,c=(t%cyc)/cyc, sx=-40+c*(W+80), sy=H*.2+Math.sin(t*2)*4;
+    ship(sx,sy,false);
+    const rx=W*.72, ry=H*.18, hitAt=(rx+40)/(W+80);
+    if(c<hitAt){
+      rock(rx,ry+Math.sin(t*1.5)*3,9,t*.8);
+      if(c>hitAt-.12){ctx.fillStyle='#39ff14';for(let k=0;k<3;k++){const bx=sx+20+((t*900+k*60)%Math.max(1,rx-sx-20));if(bx<rx-8)ctx.fillRect(bx,sy,10,2);}}
+    }else if(c<hitAt+.12){
+      const k=(c-hitAt)/.12;ctx.globalAlpha=1-k;
+      for(let j=0;j<10;j++){const ang=j/10*6.28;px(rx+Math.cos(ang)*k*34,ry+Math.sin(ang)*k*34,4,4,j%2?'#ffd966':'#ff8a00');}
+      ctx.fillStyle='#ffd966';ctx.font='10px "Press Start 2P", monospace';ctx.fillText('+10',rx,ry-14-k*12);ctx.globalAlpha=1;
+    }
+    // hero runs along the bottom and jumps a boulder (Castle nod)
+    const gy=H-6;
+    ctx.fillStyle='rgba(240,192,64,.18)';ctx.fillRect(0,gy,W,2);
+    const hc=(t%11)/11, hx=-20+hc*(W+40), bx=W*.32;
+    const d=hx-bx, jump=Math.abs(d)<34?Math.cos(d/34*Math.PI/2)*22:0;
+    rock(bx,gy-8,8,t*3);
+    hero(hx,gy-jump,Math.floor(t*8)%2===0);
+    // a little castle silhouette at the right edge
+    const cx=W-60;ctx.fillStyle='rgba(26,36,72,.9)';ctx.fillRect(cx,gy-34,44,34);
+    for(let k=0;k<4;k++)ctx.fillRect(cx+k*12,gy-40,7,6);
+    ctx.fillStyle=(Math.sin(t*3)>0)?'#ffd966':'#c99a2e';ctx.fillRect(cx+18,gy-24,7,9);
+    px(cx+20,gy-52,2,12,'#cfd8ff');px(cx+22,gy-52,8+Math.round(Math.sin(t*6)),5,'#ff5555');
+  }
+  function loop(now){frame(now);raf=visible?requestAnimationFrame(loop):0;}
+  function start(){if(reduce){frame(1500);return;}if(!raf&&visible)raf=requestAnimationFrame(loop);}
+  size();placeBulbs();start();
+  window.addEventListener('resize',()=>{size();placeBulbs();if(reduce)frame(1500);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeBulbs);
+  if(window.IntersectionObserver){
+    new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();}).observe(hd);
+  }
+})();
 </script>
 </body>
 </html>
