@@ -39,6 +39,12 @@ step, no framework, no package.json at the top level.
    phones. Every control needs a tap target, not only a key. Respect
    `prefers-reduced-motion` for new animation.
 
+## How to write code
+
+Thomas's rule, in his words:
+
+> Follow YAGNI principles. Reuse what already exists before writing anything new. Make the smallest complete change that fully solves the task. Prefer built-in/native solutions over custom components. Never cut validation, error handling, security, or accessibility. If a one-line solution works, use the one-line solution.
+
 ## File layout
 
 | File | What it is |
