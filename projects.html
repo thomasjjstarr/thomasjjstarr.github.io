@@ -140,10 +140,10 @@ body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);o
 .feature-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:8px;letter-spacing:0.04em}
 .feature-text{font-size:12px;font-weight:300;color:var(--text-lite);line-height:1.6}
 .decision-stack{display:flex;flex-direction:column;gap:0;margin-bottom:48px;border:1px solid var(--lgray)}
-.decision-row{display:grid;grid-template-columns:80px 1fr;gap:0;border-bottom:1px solid var(--lgray)}
+.decision-row{display:grid;grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--lgray)}
 .decision-row:last-child{border-bottom:none}
 .decision-num{background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--gold)}
-.decision-body{padding:24px 28px;background:var(--white)}
+.decision-body{padding:24px 28px;background:var(--white);border-left:3px solid var(--navy)}
 .decision-body h4{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px;letter-spacing:0.02em}
 .decision-body p{font-size:13px;font-weight:300;color:var(--text-mid);line-height:1.7}
 .case-study-card{background:var(--cream-mid);border:1px solid var(--lgray);padding:36px;display:flex;gap:28px;align-items:flex-start;text-decoration:none;transition:background 0.2s;margin-bottom:16px}
@@ -247,7 +247,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
       <div>
         <p class="artifact-num">Artifact 4 &nbsp;·&nbsp; ID-8960: Applied Design and Development</p>
         <span class="artifact-badge">Multimedia · VR Experience Concept</span>
-        <h2 class="artifact-title">Mission: Motion —<br><em>A VR Journey Through Newton's Laws</em></h2>
+        <h2 class="artifact-title">Mission: Motion — A VR Journey Through Newton's Laws</h2>
         <p class="artifact-subtitle">A narrative-driven virtual reality instructional experience designed to teach Newton's Three Laws of Motion to 5th Grade students through immersive, mission-based gameplay guided by an AI mentor named NOVA.</p>
       </div>
       <div class="meta-stack">
@@ -276,17 +276,14 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
 
     <div class="three-grid">
       <div class="grid-card">
-        <span class="grid-icon">🎯</span>
         <h3 class="grid-title">Relevance</h3>
         <p class="grid-text">This artifact sits at the intersection of immersive technology, instructional design, and K–12 STEM — my intended specialization. It demonstrates creative capacity and research literacy: design grounded in peer-reviewed immersive learning research from 2024–2025.</p>
       </div>
       <div class="grid-card">
-        <span class="grid-icon">⭐</span>
         <h3 class="grid-title">Quality</h3>
         <p class="grid-text">A coherent narrative structure — setting, characters, three-act mission progression, adaptive feedback, and conclusion — with clear learning objectives mapped to each of Newton's Three Laws and AI guide NOVA providing real-time adaptive mentoring.</p>
       </div>
       <div class="grid-card">
-        <span class="grid-icon">🔄</span>
         <h3 class="grid-title">Variety &amp; Impact</h3>
         <p class="grid-text">The only multimedia and immersive design artifact in this portfolio. Its three-mission structure, character-based mentoring, and adaptive feedback are design patterns transferable across subjects and grade levels — and identified as a potential STEM program development project.</p>
       </div>
@@ -394,17 +391,14 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
 
     <div class="three-grid">
       <div class="grid-card">
-        <span class="grid-icon">🎨</span>
         <h3 class="grid-title">Design Decisions</h3>
         <p class="grid-text">Each slide has a single focal point, consistent color coding (sky blue for Weather Watch), and timed activity banners so students always know how long each phase lasts. No slide exceeds one concept — direct application of the Coherence Principle.</p>
       </div>
       <div class="grid-card">
-        <span class="grid-icon">🔬</span>
         <h3 class="grid-title">The Build Activity</h3>
         <p class="grid-text">Students build a working anemometer in 25 minutes using paper cups, straws, a pencil, and a pin. The slide sequence scaffolds planning before building, building before testing, and testing before reflecting — the engineering design process made explicit.</p>
       </div>
       <div class="grid-card">
-        <span class="grid-icon">🌍</span>
         <h3 class="grid-title">Real-World Connection</h3>
         <p class="grid-text">Every session closes with a question connecting the day's activity to the real world. Weather Watch closes with: "Wind is caused by differences in air temperature — where do you think that energy originally comes from?" Setting up the solar energy session in Week 2.</p>
       </div>
@@ -421,7 +415,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
 
     <p class="artifact-num">Live Gamified Learning Platform · City Church Academy</p>
     <span class="artifact-badge">EdTech · Game Design · Grades 1–5</span>
-    <h2 class="artifact-title" style="margin-top:16px">The Math<br><em>Arcade</em></h2>
+    <h2 class="artifact-title" style="margin-top:16px">The Math Arcade</h2>
     <p class="artifact-subtitle">What began as a single multiplication practice app evolved into a six-game arcade platform with a shared XP economy, rank progression, achievement badges, combo scoring, a canvas-based action game, and an explorable math adventure RPG — all built on free hosting with zero student data collected.</p>
 
     <!-- Launch card -->
@@ -464,49 +458,42 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
 
     <div class="decision-stack">
       <div class="decision-row">
-        <div class="decision-num">01</div>
         <div class="decision-body">
           <h4>Timed Practice for Automaticity</h4>
           <p>At the 4th and 5th grade level, the goal shifts from procedural knowledge (being able to calculate) to automaticity (instant recall). Timed modes were chosen to build this type of recall under mild time pressure — mirroring how facts are used in real academic tasks like long division and fractions.</p>
         </div>
       </div>
       <div class="decision-row">
-        <div class="decision-num">02</div>
         <div class="decision-body">
           <h4>Local Storage — Privacy by Design</h4>
           <p>Rather than requiring student accounts, progress uses the browser's built-in Local Storage API — meaning zero personal data is transmitted or stored on any server. This approach is COPPA-compliant by design, making the app appropriate for school use without additional privacy agreements.</p>
         </div>
       </div>
       <div class="decision-row">
-        <div class="decision-num">03</div>
         <div class="decision-body">
           <h4>Student Choice as a Motivational Lever</h4>
           <p>Students select which fact families to practice rather than being assigned a fixed sequence. This reflects self-determination theory — giving learners autonomy over their practice path increases engagement and persistence without sacrificing structure.</p>
         </div>
       </div>
       <div class="decision-row">
-        <div class="decision-num">04</div>
         <div class="decision-body">
           <h4>Four Modes for Different Contexts</h4>
           <p>A 60-second warm-up serves a different purpose than a structured homework session or a formal mastery assessment. Building all four modes into every game means teachers don't need separate resources for each context — the platform adapts to the moment.</p>
         </div>
       </div>
       <div class="decision-row">
-        <div class="decision-num">05</div>
         <div class="decision-body">
           <h4>Gamification as Retention Engineering</h4>
           <p>Streak combos, escalating point multipliers, rank progression, and achievement badges were added deliberately — not as decoration, but as replay drivers. Fact fluency requires distributed practice over weeks, and the XP economy gives students a reason to return. Sound design, particle effects, and screen shake provide the immediate feedback loops that make repetition feel like play.</p>
         </div>
       </div>
       <div class="decision-row">
-        <div class="decision-num">06</div>
         <div class="decision-body">
           <h4>An Action Game That Embeds the Skill</h4>
           <p>Laser Blaster inverts the typical drill structure: instead of answering questions to earn points, students solve problems as the core game mechanic — the answer IS the weapon. Falling asteroids create authentic time pressure, boss battles require sustained accuracy, and wave progression scales difficulty automatically. The math is not a gate before the fun; it is the gameplay itself.</p>
         </div>
       </div>
       <div class="decision-row">
-        <div class="decision-num">07</div>
         <div class="decision-body">
           <h4>Interleaved Practice in Math Quest</h4>
           <p>In Math Quest's first zone, students choose which operation to attack with. In the Courtyard, the game assigns it each turn instead. Mixing operations unpredictably is interleaved practice: students must first recognize what kind of problem they're facing before solving it, which builds the discrimination skills that blocked, one-operation drills don't.</p>
@@ -556,7 +543,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
 
     <p class="artifact-num">Rise 360 eLearning Module · Professional Development</p>
     <span class="artifact-badge">Instructional Design · Teacher Training · Interactive Course</span>
-    <h2 class="artifact-title" style="margin-top:16px">Engaging Arithmetic —<br><em>A Rise 360 Training Module</em></h2>
+    <h2 class="artifact-title" style="margin-top:16px">Engaging Arithmetic — A Rise 360 Training Module</h2>
     <p class="artifact-subtitle">Ready to transform 5th grade math lessons into dynamic, interactive experiences? This course empowers upper elementary teachers using the Abeka Arithmetic 5 curriculum to elevate student engagement and understanding — exploring practical techniques for integrating visuals, interactive elements, and comprehension checks into daily math instruction.</p>
 
     <div class="app-launch-card">
@@ -591,7 +578,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
   <div class="section-inner">
 
     <p class="section-eyebrow">Academic Work</p>
-    <h2 class="section-heading">Written artifacts &amp;<br><em>applied coursework.</em></h2>
+    <h2 class="section-heading">Written artifacts &amp; applied coursework.</h2>
 
     <div style="margin-bottom:64px">
       <span class="artifact-badge" style="margin-bottom:12px;display:inline-block">Interactive Media · Grade 5</span>
@@ -620,10 +607,9 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
     </div>
 
     <p class="section-eyebrow" style="margin-top:16px">APA Papers</p>
-    <h3 class="section-heading" style="font-size:clamp(24px,3vw,38px)">Written work from<br><em>EDU8960.</em></h3>
+    <h3 class="section-heading" style="font-size:clamp(24px,3vw,38px)">Written work from EDU8960.</h3>
 
     <a href="#" class="pdf-card">
-      <span class="pdf-icon">📄</span>
       <div>
         <p class="pdf-title">Designing With Purpose</p>
         <p class="pdf-desc">Applying backward design and Mayer's five multimedia principles to professional portfolio development — with specific design applications and violations to avoid.</p>
@@ -631,7 +617,6 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
       </div>
     </a>
     <a href="#" class="pdf-card">
-      <span class="pdf-icon">📄</span>
       <div>
         <p class="pdf-title">Designing With Integrity</p>
         <p class="pdf-desc">A seven-criterion rubric for evaluating portfolio design against ethical design, universal design, and DEI principles — with an honest self-assessment applying it to this portfolio.</p>
@@ -639,7 +624,6 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
       </div>
     </a>
     <a href="#" class="pdf-card">
-      <span class="pdf-icon">📄</span>
       <div>
         <p class="pdf-title">Grade 5 States of Matter — Project Management Plan</p>
         <p class="pdf-desc">A complete project management suite: WBS, schedule, communication plan, stakeholder email, risk assessment, closure report, and future trends reflection.</p>
@@ -658,7 +642,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
     </nav>
     <div class="footer-right"><a href="mailto:thomasjjstarr@gmail.com">thomasjjstarr@gmail.com</a><a href="https://www.linkedin.com/in/thomas-starr-62734a213/" target="_blank" rel="noopener">LinkedIn</a><p>Deltona, Florida</p></div>
   </div>
-  <p class="footer-bottom">© 2026 Thomas Starr · Instructional Designer · Built with purpose.</p>
+  <p class="footer-bottom">© 2026 Thomas Starr</p>
 </footer>
 
 <script>

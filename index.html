@@ -48,8 +48,8 @@ body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);o
 
 /* ── HERO ── */
 .hero{min-height:100vh;background:var(--navy);position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:68px}
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(135deg,transparent 40%,rgba(240,91,1,0.04) 40%,rgba(240,91,1,0.04) 60%,transparent 60%),linear-gradient(45deg,transparent 40%,rgba(240,91,1,0.03) 40%,rgba(240,91,1,0.03) 60%,transparent 60%);background-size:80px 80px}
-.hero::after{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold),transparent)}
+.hero::before{content:none;position:absolute;inset:0;background-image:linear-gradient(135deg,transparent 40%,rgba(240,91,1,0.04) 40%,rgba(240,91,1,0.04) 60%,transparent 60%),linear-gradient(45deg,transparent 40%,rgba(240,91,1,0.03) 40%,rgba(240,91,1,0.03) 60%,transparent 60%);background-size:80px 80px}
+.hero::after{content:none;position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold),transparent)}
 .hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:80px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:12px}
 .hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);display:block}
@@ -205,6 +205,29 @@ html body .featured-shot:hover img{transform:scale(1.02)}
 .cta-close .section-lead{margin:0 auto 40px;max-width:620px}
 .cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 @media(max-width:768px){.cta-close{padding:80px 32px}}
+
+/* ── Less templated: list services, one fact instead of a stats row, photo in the hero ── */
+.services-list{border-top:1px solid var(--cream-mid);max-width:960px}
+.service-row{display:grid;grid-template-columns:260px 1fr;gap:12px 40px;padding:22px 0;border-bottom:1px solid var(--cream-mid)}
+.service-row dt{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--navy);line-height:1.25}
+.service-row dd{font-size:15px;font-weight:300;color:var(--text-mid);line-height:1.7}
+@media(max-width:700px){.service-row{grid-template-columns:1fr}}
+.stats{padding:56px 60px}
+.stats-line{max-width:1200px;margin:0 auto;font-size:18px;color:var(--text-mid)}
+.stats-line strong{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;color:var(--navy);margin-right:10px;vertical-align:-4px}
+.hero-photo{display:block;width:112px;height:112px;object-fit:cover;object-position:top center;margin-bottom:24px;border:3px solid var(--cream-mid)}
+.tos-mini{text-decoration:none;align-items:center;justify-content:center;padding:32px}
+.tos-mini-card{background:#fff;width:100%;max-width:420px;padding:18px 20px;font-family:'Outfit',sans-serif;color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tos-mini-head{font-size:13px;color:var(--text-lite);padding-bottom:10px;border-bottom:1px solid #ece5d8;margin-bottom:6px}
+.tos-mini-head strong{color:var(--navy);font-size:15px;margin-right:6px}
+.tos-mini-head span{float:right;font-size:11px;background:#e6efe9;color:var(--navy);padding:2px 8px}
+.tos-mini-row{font-size:13px;padding:7px 0;border-bottom:1px solid #f3eee4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tos-mini-row b{display:inline-block;width:38px;color:var(--text-lite);font-weight:500}
+.tos-mini-row i{display:inline-block;width:30px;font-style:normal;color:var(--gold-dim);font-weight:600}
+.tos-mini-row span{font-size:11px;background:#fde7d8;color:#8a3200;padding:1px 6px;margin-left:6px}
+.tos-mini-open{background:#fbf7ef}
+.tos-mini-cap{font-size:11px;color:var(--text-lite);margin-top:10px}
+@media(max-width:768px){.stats{padding:48px 32px}.tos-mini{padding:20px}}
 </style>
 </head>
 <body>
@@ -240,30 +263,27 @@ html body .featured-shot:hover img{transform:scale(1.02)}
       </div>
     </div>
     <div class="hero-card">
+      <img class="hero-photo" src="headshot.jpg" alt="Thomas Starr" width="400" height="400">
       <p class="hero-card-label">Credentials &amp; Context</p>
       <div class="cred-item">
-        <div class="cred-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M2 9L12 4l10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></div>
         <div>
           <p class="cred-label">Education</p>
           <p class="cred-text">M.S. Applied Learning Sciences<br>University of Miami</p>
         </div>
       </div>
       <div class="cred-item">
-        <div class="cred-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M3 21 21 3"/><path d="M15 3h6v6"/><path d="M3 15v6h6"/></svg></div>
         <div>
           <p class="cred-label">Doctoral Study</p>
           <p class="cred-text">Ed.D. Instructional Design<br>National University</p>
         </div>
       </div>
       <div class="cred-item">
-        <div class="cred-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg></div>
         <div>
           <p class="cred-label">Current Role</p>
           <p class="cred-text">Instructional Designer (AI Learning Designer)<br>The DiSTI Corporation</p>
         </div>
       </div>
       <div class="cred-item">
-        <div class="cred-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg></div>
         <div>
           <p class="cred-label">Location</p>
           <p class="cred-text">Deltona, Florida</p>
@@ -276,61 +296,24 @@ html body .featured-shot:hover img{transform:scale(1.02)}
 <section class="what-i-do">
   <div class="section-inner">
     <p class="section-eyebrow">What I Do</p>
-    <h2 class="section-heading">Learning design that<br><em>starts with the learner.</em></h2>
+    <h2 class="section-heading">Learning design that starts with the learner.</h2>
     <p class="section-lead">Every project begins with the same question: what does the learner need to understand, and what's the clearest path to get them there? The framework changes. The question doesn't.</p>
-    <div class="services-grid">
-      <div class="service-card service-wide">
-        <span class="service-num">01</span>
-        <span class="service-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/><path d="M5 15l.6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6z"/></svg></span>
-        <div>
-          <h3 class="service-title">AI in Learning Design</h3>
-          <p class="service-desc">Designing training with AI tools — prompt-driven development of learning design systems, lesson plans, and training materials, paired with rigorous human evaluation of everything the AI produces. AI speeds up the drafting; a designer stays accountable for what learners actually see.</p>
-        </div>
-      </div>
-      <div class="service-card">
-        <span class="service-num">02</span>
-        <span class="service-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></span>
-        <h3 class="service-title">Curriculum Design</h3>
-        <p class="service-desc">Full-semester learning experiences built around clear outcomes, curated evidence, and sequences that build toward understanding — not just coverage.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-num">03</span>
-        <span class="service-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/><path d="M2 20h20"/></svg></span>
-        <h3 class="service-title">Assessment &amp; Evaluation</h3>
-        <p class="service-desc">Performance tasks, rubrics, and feedback systems designed backward from desired results. Evaluation that tells learners and instructors something true and useful.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-num">04</span>
-        <span class="service-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H16a4 4 0 0 0 4-4c0-4.4-3.6-8-8-8z"/><circle cx="7.5" cy="10.5" r="1.1"/><circle cx="11.5" cy="7.5" r="1.1"/><circle cx="15.5" cy="10.5" r="1.1"/></svg></span>
-        <h3 class="service-title">Multimedia &amp; Visual Design</h3>
-        <p class="service-desc">Slides, student materials, and digital content designed according to Mayer's cognitive principles — coherent, signaled, and built to reduce extraneous load.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-num">05</span>
-        <span class="service-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 20l4-9 3 3 3-3 4 9"/><path d="M8 11h8"/></svg></span>
-        <h3 class="service-title">Accessible Design</h3>
-        <p class="service-desc">Design that goes beyond compliance — materials built from the start to work for every learner, rather than retrofitted as an afterthought.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-num">06</span>
-        <span class="service-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V20a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H4a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3H10a1.7 1.7 0 0 0 1-1.6V4a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9V10c.1.7.6 1.3 1.6 1.6h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.6 1z"/></svg></span>
-        <h3 class="service-title">Project Management</h3>
-        <p class="service-desc">Scope, schedule, risk, and communication planning for instructional design projects — keeping complex, multi-deliverable programs on track from kickoff to close.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-num">07</span>
-        <span class="service-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 10V4l-2-1-2 1v3"/><path d="M9 10h6l1 4a4 4 0 0 1-4 4h0a4 4 0 0 1-4-4z"/><path d="M9 7h6"/></svg></span>
-        <h3 class="service-title">STEM Education</h3>
-        <p class="service-desc">K–5 science and engineering curriculum grounded in NGSS, hands-on investigation, and the engineering design process — built for real classrooms and real students.</p>
-      </div>
-    </div>
+    <dl class="services-list">
+      <div class="service-row"><dt>AI in Learning Design</dt><dd>Designing training with AI tools — prompt-driven development of learning design systems, lesson plans, and training materials, paired with rigorous human evaluation of everything the AI produces. AI speeds up the drafting; a designer stays accountable for what learners actually see.</dd></div>
+      <div class="service-row"><dt>Curriculum Design</dt><dd>Full-semester learning experiences built around clear outcomes, curated evidence, and sequences that build toward understanding — not just coverage.</dd></div>
+      <div class="service-row"><dt>Assessment &amp; Evaluation</dt><dd>Performance tasks, rubrics, and feedback systems designed backward from desired results. Evaluation that tells learners and instructors something true and useful.</dd></div>
+      <div class="service-row"><dt>Multimedia &amp; Visual Design</dt><dd>Slides, student materials, and digital content designed according to Mayer's cognitive principles — coherent, signaled, and built to reduce extraneous load.</dd></div>
+      <div class="service-row"><dt>Accessible Design</dt><dd>Design that goes beyond compliance — materials built from the start to work for every learner, rather than retrofitted as an afterthought.</dd></div>
+      <div class="service-row"><dt>Project Management</dt><dd>Scope, schedule, risk, and communication planning for instructional design projects — keeping complex, multi-deliverable programs on track from kickoff to close.</dd></div>
+      <div class="service-row"><dt>STEM Education</dt><dd>K–5 science and engineering curriculum grounded in NGSS, hands-on investigation, and the engineering design process — built for real classrooms and real students.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="featured">
   <div class="section-inner">
     <p class="section-eyebrow">Featured Projects</p>
-    <h2 class="section-heading">Selected work,<br><em>shipped and in progress.</em></h2>
+    <h2 class="section-heading">Selected work, shipped and in progress.</h2>
     <div class="featured-grid">
       <a class="featured-visual featured-shot" href="math-arcade.html" target="_blank" rel="noopener">
         <img src="math-arcade-feature.jpg" alt="Two screens from Math Quest: a torch-lit castle map, and a courtyard battle where a lightning strike hits a crow above the problem 11 + 2." width="1200" height="900" loading="lazy">
@@ -356,12 +339,16 @@ html body .featured-shot:hover img{transform:scale(1.02)}
       </div>
     </div>
     <div class="featured-grid reverse">
-      <div class="featured-visual">
-        <div class="featured-visual-inner">
-          <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M7 9h6"/><path d="M7 12h10"/><path d="M15 7.5l.6 1.4L17 9.5l-1.4.6L15 11.5l-.6-1.4L13 9.5l1.4-.6z"/></svg>
-          <p class="featured-visual-label">TeacherOS · in development</p>
+      <a class="featured-visual tos-mini" href="teacheros.html" aria-label="TeacherOS week view">
+        <div class="tos-mini-card">
+          <p class="tos-mini-head"><strong>Week 2</strong> Aug 17–21 <span>This week</span></p>
+          <p class="tos-mini-row"><b>Mon</b><i>L6</i>Landforms and the Beginning of Nations</p>
+          <p class="tos-mini-row"><b>Tue</b><i>L7</i>The Land of Beginnings</p>
+          <p class="tos-mini-row tos-mini-open"><b>Wed</b><i>L8</i>Geography Skills: Reading Maps <span>Quiz</span></p>
+          <p class="tos-mini-row"><b>Thu</b><i>L9</i>Life in Ancient Times</p>
+          <p class="tos-mini-cap">A week from the TeacherOS prototype</p>
         </div>
-      </div>
+      </a>
       <div>
         <span class="featured-tag tag-dev">In Development · AI · Teacher Tools</span>
         <h3 class="featured-title">TeacherOS — AI-Assisted Lesson Building, Teacher in Charge</h3>
@@ -396,30 +383,13 @@ html body .featured-shot:hover img{transform:scale(1.02)}
 </section>
 
 <section class="stats">
-  <div class="stats-inner">
-    <div class="stat-card">
-      <p class="stat-num">12</p>
-      <p class="stat-label">Years in the Classroom</p>
-    </div>
-    <div class="stat-card">
-      <p class="stat-num">250<span>+</span></p>
-      <p class="stat-label">Students Taught</p>
-    </div>
-    <div class="stat-card">
-      <p class="stat-num">2</p>
-      <p class="stat-label">Full Semesters of Curriculum Delivered</p>
-    </div>
-    <div class="stat-card">
-      <p class="stat-num">K<span>–5</span></p>
-      <p class="stat-label">Grade Levels Served</p>
-    </div>
-  </div>
+  <p class="stats-line"><strong>12</strong> years in the classroom, K–5, with more than 250 students.</p>
 </section>
 
 <section class="cta-close">
   <div class="section-inner">
     <p class="section-eyebrow">Get in Touch</p>
-    <h2 class="section-heading">Have a learning problem<br><em>worth solving?</em></h2>
+    <h2 class="section-heading">Have a learning problem worth solving?</h2>
     <p class="section-lead">Whether it's a training program, a curriculum project, or a conversation about AI in learning design, I'd be glad to hear from you.</p>
     <div class="cta-actions">
       <a href="contact.html" class="btn-navy">Get in Touch →</a>
@@ -447,7 +417,7 @@ html body .featured-shot:hover img{transform:scale(1.02)}
       <p>Deltona, Florida</p>
     </div>
   </div>
-  <p class="footer-bottom">© 2026 Thomas Starr · Instructional Designer · Built with purpose.</p>
+  <p class="footer-bottom">© 2026 Thomas Starr</p>
 </footer>
 
 </body>
