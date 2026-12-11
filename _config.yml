@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll) settings.
+# Keeps developer files off the published site. Files and folders whose
+# names start with "." (such as .claude/ and .mcp.json) are already skipped.
+exclude:
+  - CLAUDE.md
+  - tests/
+  - node_modules/

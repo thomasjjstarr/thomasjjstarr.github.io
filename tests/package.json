@@ -1,0 +1,12 @@
+{
+  "name": "math-arcade-checks",
+  "private": true,
+  "description": "Saved checks for the Math Arcade. Not part of the published site.",
+  "type": "module",
+  "scripts": {
+    "test": "node run-checks.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
