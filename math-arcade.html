@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <meta name="theme-color" content="#0a0a1a"/>
-<title>Math Arcade — City Church Academy</title>
+<title>Math Arcade</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -15,7 +15,6 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 .star{position:absolute;border-radius:50%;animation:twinkle var(--d,2s) var(--delay,0s) infinite alternate}
 @keyframes twinkle{from{opacity:0.2}to{opacity:1}}
 .arcade-header{position:relative;z-index:10;overflow:hidden;text-align:center;padding:44px 20px 28px;border-bottom:2px solid var(--gold);background:linear-gradient(180deg,rgba(10,10,26,0) 0%,rgba(10,10,26,0.8) 100%);}
-.cca-tag{font-size:9px;font-family:'Press Start 2P',monospace;color:var(--gold);letter-spacing:.12em;margin-bottom:18px;opacity:.7;}
 .arcade-title{font-family:'Press Start 2P',monospace;font-size:clamp(22px,5vw,44px);color:var(--gold);text-shadow:0 0 20px rgba(240,192,64,.6),0 0 40px rgba(240,192,64,.3),4px 4px 0 #7a5c00;line-height:1.4;letter-spacing:.05em;margin-bottom:10px;}
 .arcade-sub{font-size:clamp(10px,2vw,13px);font-family:'Press Start 2P',monospace;color:var(--cyan);text-shadow:0 0 10px var(--cyan);letter-spacing:.1em;animation:blink 1.4s step-end infinite;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
@@ -82,7 +81,6 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 <div class="stars" id="stars"></div>
 <header class="arcade-header" id="arcade-header">
   <canvas id="hub-canvas" aria-hidden="true"></canvas>
-  <p class="cca-tag">CITY CHURCH ACADEMY</p>
   <div class="title-marquee" id="title-marquee">
     <h1 class="arcade-title" id="arcade-title" aria-label="Math Arcade">MATH<br>ARCADE</h1>
   </div>
@@ -128,7 +126,7 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 </div>
 
 <footer class="arcade-footer">
-  <p>© 2026 CITY CHURCH ACADEMY · MATH ARCADE</p>
+  <p>© 2026 MATH ARCADE</p>
 </footer>
 
 <script>
