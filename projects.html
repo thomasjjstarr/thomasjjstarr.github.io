@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects — Thomas Starr</title>
 <meta name="description" content="Case studies and work samples spanning VR design, curriculum development, and multimedia, including the Math Arcade and a full-year STEM program.">
-<meta name="theme-color" content="#005030">
+<meta name="theme-color" content="#18372F">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -26,30 +26,30 @@
 <link href="fonts/portfolio.css" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#005030;--navy-mid:#0D6B44;--gold:#F05B01;--gold-lite:#F58A42;--gold-dim:#B03F00;--cream:#f8f4ec;--cream-mid:#f0e9d8;--white:#ffffff;--text:#1a1a2e;--text-mid:#3a3a5c;--text-lite:#6b6b8a;--lgray:#e8e8f0}
+:root{--navy:#18372F;--navy-mid:#21443A;--gold:#C5A771;--gold-lite:#D4BC8E;--gold-dim:#76602F;--cream:#F4F0E3;--cream-mid:#EAE4D3;--white:#ffffff;--text:#17241F;--text-mid:#3A4844;--text-lite:#56645F;--lgray:#e8e8f0}
 body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
-.site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(0,80,48,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(240,91,1,0.18)}
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(24,55,47,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(197,167,113,0.18)}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
 .nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;text-decoration:none}
-.nav-logo span{color:#F05B01;font-style:italic}
+.nav-logo span{color:#C5A771;font-style:italic}
 .nav-links{display:flex;gap:36px}
 .nav-links a{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.2s}
-.nav-links a:hover,.nav-links a.active{color:#F05B01}
+.nav-links a:hover,.nav-links a.active{color:#C5A771}
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
 .nav-toggle span{display:block;width:22px;height:1.5px;background:#fff}
-@media(max-width:768px){.nav-links{display:none}.nav-toggle{display:flex}.site-nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:rgba(0,80,48,0.98);padding:24px 40px;gap:20px}}
+@media(max-width:768px){.nav-links{display:none}.nav-toggle{display:flex}.site-nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:rgba(24,55,47,0.98);padding:24px 40px;gap:20px}}
 .page-hero{background:var(--navy);padding:140px 60px 100px;position:relative;overflow:hidden}
 .page-hero::after{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold),transparent)}
-.page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(135deg,transparent 40%,rgba(240,91,1,0.05) 40%,rgba(240,91,1,0.05) 60%,transparent 60%);background-size:80px 80px}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(135deg,transparent 40%,rgba(197,167,113,0.05) 40%,rgba(197,167,113,0.05) 60%,transparent 60%);background-size:80px 80px}
 .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2}
 .page-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px}
 .page-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);display:block}
 .page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,80px);font-weight:300;color:var(--white);line-height:1.05}
 .page-title em{font-style:italic;color:var(--gold)}
-.page-subtitle{font-size:16px;font-weight:300;color:rgba(255,255,255,0.5);margin-top:20px;max-width:560px;line-height:1.7}
-.artifact-nav{background:var(--navy-mid);border-bottom:1px solid rgba(240,91,1,0.18);position:sticky;top:68px;z-index:100}
+.page-subtitle{font-size:16px;font-weight:300;color:rgba(255,255,255,0.75);margin-top:20px;max-width:560px;line-height:1.7}
+.artifact-nav{background:var(--navy-mid);border-bottom:1px solid rgba(197,167,113,0.18);position:sticky;top:68px;z-index:100}
 .artifact-nav-inner{max-width:1200px;margin:0 auto;padding:0 60px;display:flex;gap:0;overflow-x:auto}
-.artifact-tab{padding:18px 28px;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);text-decoration:none;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:'Outfit',sans-serif}
+.artifact-tab{padding:18px 28px;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.75);text-decoration:none;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:'Outfit',sans-serif}
 .artifact-tab:hover{color:rgba(255,255,255,0.8)}
 .artifact-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
 .artifact-section{display:none}
@@ -98,7 +98,7 @@ body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);o
 .case-banner::after{content:'';position:absolute;bottom:0;right:0;width:64px;height:64px;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold)}
 .case-banner-tag{font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .case-banner-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--white);line-height:1.15;margin-bottom:14px}
-.case-banner-desc{font-size:14px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.8}
+.case-banner-desc{font-size:14px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.8}
 .case-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .case-meta-item{background:rgba(255,255,255,0.06);padding:18px 20px;border-left:2px solid var(--gold)}
 .case-meta-label{font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
@@ -113,17 +113,17 @@ body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);o
 .pdf-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--navy);margin-bottom:6px}
 .pdf-desc{font-size:13px;font-weight:300;color:var(--text-lite);line-height:1.6;margin-bottom:10px}
 .pdf-link{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-dim)}
-.site-footer{background:#00331F;border-top:1px solid rgba(240,91,1,0.18);padding:60px}
+.site-footer{background:#122A24;border-top:1px solid rgba(197,167,113,0.18);padding:60px}
 .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr 1fr;gap:40px;align-items:start;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.06)}
 .footer-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff}
-.footer-title{font-size:12px;color:rgba(255,255,255,0.35);margin-top:4px;letter-spacing:0.1em;text-transform:uppercase}
+.footer-title{font-size:12px;color:rgba(255,255,255,0.75);margin-top:4px;letter-spacing:0.1em;text-transform:uppercase}
 .footer-nav{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center}
-.footer-nav a{font-size:12px;color:rgba(255,255,255,0.45);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
-.footer-nav a:hover{color:#F05B01}
+.footer-nav a{font-size:12px;color:rgba(255,255,255,0.75);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.footer-nav a:hover{color:#C5A771}
 .footer-right{text-align:right}
-.footer-right a{font-size:14px;color:#F05B01;text-decoration:none;display:block;margin-bottom:6px}
-.footer-right p{font-size:13px;color:rgba(255,255,255,0.35)}
-.footer-bottom{max-width:1200px;margin:24px auto 0;text-align:center;font-size:12px;color:rgba(255,255,255,0.2);letter-spacing:0.08em}
+.footer-right a{font-size:14px;color:#C5A771;text-decoration:none;display:block;margin-bottom:6px}
+.footer-right p{font-size:13px;color:rgba(255,255,255,0.75)}
+.footer-bottom{max-width:1200px;margin:24px auto 0;text-align:center;font-size:12px;color:rgba(255,255,255,0.75);letter-spacing:0.08em}
 
 /* ── APP TAB SPECIFIC STYLES ── */
 .app-launch-card{background:var(--navy);padding:56px;margin-bottom:40px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:40px}
@@ -131,7 +131,7 @@ body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);o
 .app-launch-card::after{content:'';position:absolute;bottom:0;right:0;width:56px;height:56px;border-bottom:3px solid var(--gold);border-right:3px solid var(--gold)}
 .app-launch-text .alc-tag{font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .app-launch-text .alc-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--white);line-height:1.2;margin-bottom:10px}
-.app-launch-text .alc-desc{font-size:14px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.7;max-width:520px}
+.app-launch-text .alc-desc{font-size:14px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.7;max-width:520px}
 .app-launch-btn{flex-shrink:0;background:var(--gold);color:var(--navy);font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:16px 32px;text-decoration:none;display:inline-block;transition:background 0.2s;white-space:nowrap}
 .app-launch-btn:hover{background:var(--gold-lite)}
 .feature-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--gold);margin-bottom:48px}
@@ -175,10 +175,14 @@ body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);o
   .decision-row{grid-template-columns:56px 1fr}
 }
 
-/* ── Brand palette matched to the U logo (orange #F05B01, green #005030).
-   The two logo colors are only 2.8:1 against each other, so text uses
-   nearby shades that pass WCAG AA; fills, buttons, and borders keep the exact logo colors. ── */
-:root{--gold-text-lg:#FF7A26;--gold-text:#FFAA70;--on-gold:#00261A}
+/* ── Starr palette: spruce #18372F (logo, nav, buttons), deep slate #3E5759 (hero),
+   cream #F4F0E3, brass #C5A771 (accents). Brass text on light backgrounds uses
+   --gold-dim and on slate uses --gold-text so every pair passes WCAG AA. ── */
+html body :is(.hero,.page-hero,.contact-wrap){background:#3E5759}
+html body .nav-logo{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:600;color:#F4F0E3;line-height:1}
+html body .nav-logo img{display:block;height:30px;width:auto}
+
+:root{--gold-text-lg:#C5A771;--gold-text:#E2D2AE;--on-gold:#18372F}
 html body :is(.nav-logo span,.hero-name span,.page-title em,.decision-num,.philosophy-quote span,.approach-heading em){color:var(--gold-text-lg)}
 html body :is(.nav-links a.active,.hero-eyebrow,.page-eyebrow,.hero-card-label,.cred-label,.approach-eyebrow,.alc-tag,th,.contact-item-label,.form-label){color:var(--gold-text)}
 html body .site-footer a{color:var(--gold-text-lg)}
@@ -187,13 +191,13 @@ html body .artifact-tab.active{color:#ffffff}
 
 /* ── Refinements: calmer headers, intentional decorative numbers, white cards ── */
 html body :is(.hero,.page-hero,.contact-wrap,.philosophy-strip)::before{opacity:.3}
-html body .case-study-card{background:#fff;border:none;border-top:3px solid var(--gold);box-shadow:0 12px 34px rgba(0,40,24,.10)}
-html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(0,40,24,.16)}
+html body .case-study-card{background:#fff;border:none;border-top:3px solid var(--gold);box-shadow:0 12px 34px rgba(18,42,36,.10)}
+html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(18,42,36,.16)}
 
 /* ── Accessibility: skip link, visible keyboard focus, reduced motion ── */
-.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#005030;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #F05B01;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#18372F;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #C5A771;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .skip-link:focus{top:12px}
-:focus-visible{outline:2px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 5px #F05B01}
+:focus-visible{outline:2px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 5px #18372F}
 #main:focus{outline:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
@@ -203,7 +207,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
 
 <nav class="site-nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">Thomas <span>Starr</span></a>
+    <a href="index.html" class="nav-logo"><img src="starr-mark.svg" alt="" width="34" height="31">Starr</a>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
