@@ -207,3 +207,10 @@ html body .form-note{font-size:15px;color:var(--slate);margin-bottom:4px}
 @media(max-width:768px){html body :is(.working,.proof,.faq){padding-left:24px;padding-right:24px}}
 html body .featured-shot.shot-whole{aspect-ratio:auto}
 html body .featured-shot.shot-whole img{height:auto}
+/* About: why the ibis, a spruce band with the brass ibis beside three short blocks. */
+html body .why-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:64px;align-items:center}
+html body .why-ibis-mark{width:100%;max-width:360px;height:auto;justify-self:center}
+html body .why-ibis .approach-heading{margin-bottom:36px}
+html body .why-list{list-style:none;margin:0;padding:0;display:grid;gap:32px}
+html body .why-num{font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:16px;font-weight:700;margin-right:10px}
+@media(max-width:900px){html body .why-grid{grid-template-columns:1fr;gap:32px}html body .why-ibis-mark{max-width:160px;justify-self:start}}
