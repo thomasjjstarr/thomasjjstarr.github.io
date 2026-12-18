@@ -225,3 +225,6 @@ html body .tos-split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0
 html body .tos-split .artifact-subtitle{margin-bottom:0}
 html body .tos-split .app-launch-card{flex-direction:column;align-items:flex-start;gap:24px;padding:40px;margin:0}
 @media(max-width:900px){html body .tos-split{grid-template-columns:1fr;gap:32px}}
+
+/* Projects: a short note in a dark embed card where a file is not ready to show. */
+html body .embed-note{color:var(--cream);font-size:17px;line-height:1.6;margin:0}
