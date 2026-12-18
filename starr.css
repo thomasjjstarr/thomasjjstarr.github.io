@@ -37,7 +37,8 @@ html body :is(.nav-links a:hover,.nav-links a.active){color:var(--cream);text-de
 html body :is(.hero,.page-hero,.contact-wrap){background-color:var(--slate)}
 html body :is(.hero,.page-hero,.contact-wrap,.philosophy-strip,.approach)::before,
 html body :is(.hero,.page-hero,.contact-wrap)::after{content:none}
-html body .page-hero{background-image:url(starr-ibis.svg);background-repeat:no-repeat;background-size:auto 150%;background-position:right -4% center}
+html body .page-hero{background-image:url(starr-ibis.svg);background-repeat:no-repeat;background-size:auto 86%;background-position:right 4% center}
+html body .page-hero :is(.page-title,.page-subtitle){max-width:min(760px,55vw)}
 html body .page-title{font-size:clamp(44px,6vw,84px);line-height:1;color:var(--cream)}
 html body .page-subtitle{font-size:19px;color:var(--cream)}
 
@@ -124,7 +125,7 @@ html body :focus-visible{outline:3px solid var(--spruce);outline-offset:3px;box-
 }
 @media(max-width:1100px) and (min-width:701px){
   html body .hero-ibis{height:78%;max-width:34vw}
-  html body .page-hero{background-size:auto 100%;background-position:right -38% center}
+  html body .page-hero{background-size:auto 70%;background-position:right 3% center}
 }
 @media(max-width:700px){
   html body .hero-inner{padding:40px 24px 64px}
@@ -139,3 +140,18 @@ html body :focus-visible{outline:3px solid var(--spruce);outline-offset:3px;box-
 }
 @media(prefers-reduced-motion:reduce){html body .hero-ibis{animation:none}}
 html body :is(.deliverables,.exp-bullets) li::before{content:'\2022';color:var(--slate);font-size:inherit}
+
+/* Fixes from the live check on Dec 18: whole ibis in page headers, flat cream panels, no small brass. */
+html body :is(.profile-strip,.resume-grid > div,.phil-lead,div.contact-form){background:var(--cream);border-top:0;box-shadow:none}
+html body :is(.profile-strip,.resume-grid > div){border:1px solid var(--cream-mid)}
+html body .phil-lead{border-left:6px solid var(--brass);font-style:normal;font-weight:500}
+html body div.contact-form{border:0}
+html body .relocation-badge{background:transparent;color:var(--slate);border:1px solid var(--slate);font-size:14px;font-weight:700}
+html body .profile-photo{border-color:var(--slate)}
+html body .cred-card-icon svg{color:var(--slate)!important}
+html body .contact-icon{background:transparent;border-color:rgba(244,240,227,.4)}
+html body .contact-icon svg{color:var(--cream)!important}
+html body .contact-item-label{font-size:14px;font-weight:700;color:var(--cream)}
+html body .contact-form label.form-label{font-size:14px;color:var(--slate)}
+html body .artifact-nav-inner{scrollbar-color:var(--slate) transparent}
+html body .artifact-subtitle{max-width:66ch}
