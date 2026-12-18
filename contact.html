@@ -148,18 +148,55 @@ html body :is(.hero,.page-hero,.contact-wrap,.philosophy-strip)::before{opacity:
       </div>
     </div>
     <div class="contact-form">
-      <label class="form-label" for="name">Your Name</label>
-      <input class="form-input" type="text" id="name" placeholder="First and last name">
-      <label class="form-label" for="email">Email Address</label>
-      <input class="form-input" type="email" id="email" placeholder="your@email.com">
+      <form onsubmit="event.preventDefault();window.location='mailto:thomasjjstarr@gmail.com?subject='+encodeURIComponent(this.elements['subject'].value)+'&body='+encodeURIComponent(this.elements['message'].value+'\n\n'+this.elements['name'].value+'\n'+this.elements['email'].value)">
+      <p class="form-note">Fields marked <span aria-hidden="true">*</span> are required.</p>
+      <label class="form-label" for="name">Your Name <span aria-hidden="true">*</span></label>
+      <input class="form-input" type="text" id="name" name="name" placeholder="First and last name" autocomplete="name" required>
+      <label class="form-label" for="email">Email Address <span aria-hidden="true">*</span></label>
+      <input class="form-input" type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required>
       <label class="form-label" for="subject">Subject</label>
-      <input class="form-input" type="text" id="subject" placeholder="What's this about?">
-      <label class="form-label" for="message">Message</label>
-      <textarea class="form-input" id="message" placeholder="Tell me what's on your mind..."></textarea>
-      <button class="btn-gold" onclick="window.location='mailto:thomasjjstarr@gmail.com?subject='+encodeURIComponent(document.getElementById('subject').value)+'&body='+encodeURIComponent(document.getElementById('message').value)">Send Message</button>
+      <input class="form-input" type="text" id="subject" name="subject" placeholder="What's this about?">
+      <label class="form-label" for="message">Message <span aria-hidden="true">*</span></label>
+      <textarea class="form-input" id="message" name="message" placeholder="Tell me what's on your mind..." required></textarea>
+      <button class="btn-gold" type="submit">Send Message</button>
+      </form>
     </div>
   </div>
 </div>
+<section class="faq" aria-labelledby="faq-heading">
+  <div class="faq-inner">
+    <p class="section-eyebrow">FAQ</p>
+    <h2 class="section-heading" id="faq-heading">Questions people ask.</h2>
+    <details>
+      <summary>Do you take freelance or consulting work?</summary>
+      <p>Yes. I'm open to curriculum design, instructional design consulting, STEM education projects and collaboration.</p>
+    </details>
+    <details>
+      <summary>How do you use AI?</summary>
+      <p>AI helps me draft faster. I review everything it produces, and a designer stays accountable for what learners see.</p>
+    </details>
+    <details>
+      <summary>What does a project cost?</summary>
+      <p><span class="todo">[Thomas to confirm: how you price work, or a starting point.]</span></p>
+    </details>
+    <details>
+      <summary>How long does a project take?</summary>
+      <p><span class="todo">[Thomas to confirm: a typical timeline, or say it depends on scope.]</span></p>
+    </details>
+    <details>
+      <summary>Where are you based?</summary>
+      <p>Deltona, Florida. <span class="todo">[Thomas to confirm: whether you work remotely or travel.]</span></p>
+    </details>
+    <details>
+      <summary>Can I use TeacherOS?</summary>
+      <p>TeacherOS is a working prototype and still in development. If you'd like to hear more, ask about it through the form above.</p>
+    </details>
+    <details>
+      <summary>Do your games collect student data?</summary>
+      <p>No. The Math Arcade needs no login and collects zero student data.</p>
+    </details>
+  </div>
+</section>
 <footer class="site-footer">
   <div class="footer-inner">
     <div><p class="footer-name">Thomas Starr</p><p class="footer-title">Instructional Designer</p></div>

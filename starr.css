@@ -3,16 +3,17 @@
    Color roles:
      cream  #F4F0E3  page ground
      spruce #18372F  headings, buttons, nav, footer, dark bands
-     slate  #3E5759  hero and page headers; small labels on cream (6.8:1)
-     brass  #C5A771  large accents only: the ibis, thick rules, the big 12.
-                     Never text on cream (2.0:1); on slate only 24px and up (3.4:1).
+     spruce is also the hero and page header field: the dominant color.
+     slate  #3E5759  support: small labels on cream (6.8:1), the project tab bar
+     brass  #C5A771  large scale only: the ibis and its star, the big 12, the
+                     quote bar on spruce. No brass text, hairlines or underlines.
    Type: Cormorant Garamond 600 for headlines, Atkinson Hyperlegible Next for the rest. */
 
 :root{
   --spruce:#18372F;--slate:#3E5759;--cream:#F4F0E3;--brass:#C5A771;--ink:#17241F;
   /* Retire the off-palette dark and light golds: small text that used them
      becomes slate on cream and cream on dark. */
-  --gold-dim:#3E5759;--gold-text:#F4F0E3;--gold-lite:#F4F0E3;
+  --gold:#3E5759;--gold-dim:#3E5759;--gold-text:#F4F0E3;--gold-lite:#3E5759;--gold-text-lg:#F4F0E3;
   --white:#F4F0E3;--cream-mid:#E6E0CF;--text-mid:#33423D;--text-lite:#4A5853;
 }
 
@@ -25,16 +26,16 @@ html body :is(.section-lead,.featured-desc,.bio-text,.phil-text,.philosophy-text
 
 /* Labels above headings: keep the words, drop the caps, tracking and brass hairline. */
 html body :is(.hero-eyebrow,.page-eyebrow,.section-eyebrow,.approach-eyebrow,.bio-section-label,.phil-section-label,.embed-label,.col-label)::before{content:none}
-html body :is(.section-eyebrow,.bio-section-label,.phil-section-label,.embed-label,.col-label,.meta-label,.cred-card-type,.artifact-num){font-size:15px;font-weight:700;color:var(--slate)}
+html body :is(.section-eyebrow,.bio-section-label,.phil-section-label,.embed-label,.col-label,.meta-label,.cred-card-type,.artifact-num){font-size:16px;font-weight:700;color:var(--spruce)}
 html body :is(.page-eyebrow,.approach-eyebrow){font-size:16px;font-weight:700;color:var(--cream)}
 
 /* ── Nav ── */
-html body .site-nav{background:var(--spruce);backdrop-filter:none;border-bottom:4px solid var(--brass)}
+html body .site-nav{background:var(--spruce);backdrop-filter:none;border-bottom:1px solid rgba(244,240,227,.14)}
 html body .nav-links a{font-size:16px;color:rgba(244,240,227,.82)}
 html body :is(.nav-links a:hover,.nav-links a.active){color:var(--cream);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
-/* ── Page headers: slate field, brass ibis drawn large off the right edge ── */
-html body :is(.hero,.page-hero,.contact-wrap){background-color:var(--slate)}
+/* ── Page headers: spruce field, brass ibis large off the right edge ── */
+html body :is(.hero,.page-hero,.contact-wrap){background-color:var(--spruce)}
 html body :is(.hero,.page-hero,.contact-wrap,.philosophy-strip,.approach)::before,
 html body :is(.hero,.page-hero,.contact-wrap)::after{content:none}
 html body .page-hero{background-image:url(starr-ibis.svg);background-repeat:no-repeat;background-size:auto 78%;background-position:right 4% bottom 24px}
@@ -46,8 +47,7 @@ html body .page-subtitle{font-size:19px;color:var(--cream)}
 html body .hero{min-height:auto;padding-top:72px}
 html body .hero-inner{display:block;width:100%;padding:120px 40px 112px;max-width:1200px}
 html body .hero-inner > div{max-width:min(600px,52vw);position:relative;z-index:2}
-html body .hero-ibis{position:absolute;z-index:1;right:3%;top:50%;width:auto;height:118%;max-width:min(40vw,640px);object-fit:contain;object-position:right center;margin:0;transform:translateY(-50%);animation:ibis-draw 1.6s cubic-bezier(.6,.1,.2,1) .2s both}
-@keyframes ibis-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+html body .hero-ibis{position:absolute;z-index:1;right:3%;top:50%;width:auto;height:118%;max-width:min(40vw,640px);object-fit:contain;object-position:right center;margin:0;transform:translateY(-50%)}
 html body .hero-eyebrow{font-size:18px;font-weight:700;color:var(--cream);margin-bottom:20px}
 html body .hero-name{font-size:clamp(56px,8.4vw,124px);line-height:.92;letter-spacing:-0.02em!important;color:var(--cream);margin-bottom:28px}
 html body .hero-title{font-size:16px;color:var(--cream);margin-bottom:12px}
@@ -87,14 +87,20 @@ html body :is(.featured-tag,.artifact-badge){background:transparent;color:var(--
 html body .featured-tag.tag-dev{color:var(--slate);border-color:var(--slate)}
 html body :is(.cred-grid,.three-grid,.feature-row,.skills-grid){background:var(--cream-mid)}
 html body .featured-visual{background:var(--spruce)}
-html body .pull-quote{border-left-width:6px;border-left-color:var(--brass);background:transparent}
+html body .pull-quote{border-left-width:6px;border-left-color:var(--spruce);background:transparent}
 html body .pull-quote p{font-style:normal}
 html body .bio-pull{font-style:normal;border-left-width:6px}
 
 /* ── Project tabs ── */
-html body .artifact-tab{font-size:16px}
-html body .artifact-tab.active{color:var(--cream);border-bottom:4px solid var(--brass)}
-html body .decision-num{color:var(--brass)}
+html body .artifact-nav{background:var(--slate)}
+html body .artifact-tab{font-size:16px;color:var(--cream);border-bottom:0}
+html body .artifact-tab.active{background:var(--cream);color:var(--spruce)}
+html body :is(.decision-num,.case-banner-tag,.case-meta-label,.alc-tag,.framework-table th){color:var(--cream)}
+html body :is(.embed-wrap,.case-banner,.app-launch-card)::before,
+html body :is(.embed-wrap,.case-banner,.app-launch-card)::after{content:none}
+html body .case-meta-item{border-left-color:rgba(244,240,227,.3)}
+/* Wrap the tabs on wide screens so there is no scroll bar; swipe on phones. */
+@media(min-width:701px){html body .artifact-nav-inner{flex-wrap:wrap;overflow:visible;padding:8px 40px}html body .artifact-tab{padding:12px 18px}}
 
 /* ── Spruce band: the quote, then the big 12 ── */
 html body .philosophy-strip{background:var(--spruce);padding-bottom:48px}
@@ -103,19 +109,19 @@ html body p.philosophy-quote span{color:inherit}
 html body .philosophy-text{color:var(--cream)}
 html body .stats{background:var(--spruce);padding:24px 60px 96px}
 html body .stats-line{color:var(--cream);font-size:20px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(244,240,227,.18);padding-top:40px}
-html body .stats-line strong{font-size:clamp(120px,16vw,200px);line-height:.8;color:var(--brass);margin:0;vertical-align:0}
+html body .stats-line strong{font-size:clamp(120px,16vw,200px);line-height:.8;color:var(--brass);margin:0;vertical-align:0;font-variant-numeric:lining-nums tabular-nums}
 
 /* ── Closing call and footer ── */
 html body .cta-close{text-align:left}
 html body .cta-close :is(.section-heading,.section-lead){margin-left:0}
 html body :is(.cta-close .section-eyebrow,.cta-actions){justify-content:flex-start}
 html body .site-footer{background:var(--spruce);border-top:0}
-html body .site-footer a,html body .footer-right a,html body .footer-nav a{color:var(--cream)}
+html body .site-footer a,html body .footer-right a,html body .footer-nav a,html body .footer-nav a:hover{color:var(--cream)}
 html body .site-footer a:hover{text-decoration:underline;text-underline-offset:4px}
 html body :is(.footer-title,.footer-bottom,.footer-right p){color:rgba(244,240,227,.82)}
 
 /* ── Keyboard focus and skip link ── */
-html body .skip-link{font-family:'Atkinson Hyperlegible Next',sans-serif;background:var(--cream);color:var(--spruce);border-top-color:var(--brass)}
+html body .skip-link{font-family:'Atkinson Hyperlegible Next',sans-serif;background:var(--cream);color:var(--spruce);border-top-color:var(--spruce)}
 html body :focus-visible{outline:3px solid var(--spruce);outline-offset:3px;box-shadow:0 0 0 6px var(--cream)}
 
 /* ── Smaller screens ── */
@@ -140,13 +146,12 @@ html body :focus-visible{outline:3px solid var(--spruce);outline-offset:3px;box-
   html body .stats{padding:16px 24px 72px}
   html body p.philosophy-quote{padding-left:20px}
 }
-@media(prefers-reduced-motion:reduce){html body .hero-ibis{animation:none}}
 html body :is(.deliverables,.exp-bullets) li::before{content:'\2022';color:var(--slate);font-size:inherit}
 
 /* Fixes from the live check on Dec 18: whole ibis in page headers, flat cream panels, no small brass. */
 html body :is(.profile-strip,.resume-grid > div,.phil-lead,div.contact-form){background:var(--cream);border-top:0;box-shadow:none}
 html body :is(.profile-strip,.resume-grid > div){border:1px solid var(--cream-mid)}
-html body .phil-lead{border-left:6px solid var(--brass);font-style:normal;font-weight:500}
+html body .phil-lead{border-left:6px solid var(--spruce);font-style:normal;font-weight:500}
 html body div.contact-form{border:0}
 html body .relocation-badge{background:transparent;color:var(--slate);border:1px solid var(--slate);font-size:14px;font-weight:700}
 html body .profile-photo{border-color:var(--slate)}
@@ -155,5 +160,38 @@ html body .contact-icon{background:transparent;border-color:rgba(244,240,227,.4)
 html body .contact-icon svg{color:var(--cream)!important}
 html body .contact-item-label{font-size:14px;font-weight:700;color:var(--cream)}
 html body .contact-form label.form-label{font-size:14px;color:var(--slate)}
-html body .artifact-nav-inner{scrollbar-color:var(--slate) transparent}
+html body div.contact-form .form-input:focus{border-color:var(--spruce);box-shadow:none}
 html body .artifact-subtitle{max-width:66ch}
+
+/* Fix pass, Dec 18: tighter homepage rhythm and a TeacherOS panel sized to its card. */
+@media(min-width:769px){
+  html body :is(.what-i-do,.featured,.philosophy-strip,.cta-close){padding-top:80px;padding-bottom:80px}
+  html body .stats{padding-bottom:72px}
+}
+html body .section-lead{margin-bottom:40px}
+html body .featured-grid{margin-top:40px;gap:64px}
+html body .featured-grid + .featured-grid{margin-top:72px}
+html body .featured-visual.tos-mini{aspect-ratio:auto;padding:40px}
+html body .tos-mini-card{max-width:none;padding:24px 28px}
+html body .tos-mini-head{font-size:16px}
+html body .tos-mini-head strong{font-size:19px}
+html body .tos-mini-head span,html body .tos-mini-row span{font-size:14px}
+html body .tos-mini-row{font-size:17px;padding:10px 0}
+html body .tos-mini-row b{width:48px}
+html body .tos-mini-row i{width:38px}
+html body .tos-mini-cap{font-size:14px}
+html body .tos-mini-row span{color:var(--spruce)}
+html body .embed-wrap .embed-label{color:var(--cream)}
+/* Working together and proof sections on the homepage; FAQ on contact. */
+html body :is(.working,.proof){background:var(--cream);padding:80px 60px}
+html body .working{padding-top:0}
+html body .services-list dt a{color:var(--spruce);text-underline-offset:4px}
+html body .todo{background:var(--cream-mid);outline:2px dashed var(--spruce);outline-offset:2px;padding:0 4px}
+html body .faq{background:var(--cream);padding:80px 60px}
+html body .faq-inner{max-width:900px;margin:0 auto}
+html body .faq details{border-top:1px solid var(--cream-mid);padding:18px 0}
+html body .faq details:last-of-type{border-bottom:1px solid var(--cream-mid)}
+html body .faq summary{font-size:19px;font-weight:700;color:var(--spruce);cursor:pointer}
+html body .faq details p{margin-top:10px;max-width:66ch;color:var(--ink)}
+html body .form-note{font-size:15px;color:var(--slate);margin-bottom:4px}
+@media(max-width:768px){html body :is(.working,.proof,.faq){padding-left:24px;padding-right:24px}html body .faq{padding-top:56px;padding-bottom:56px}}
