@@ -37,7 +37,7 @@ html body :is(.nav-links a:hover,.nav-links a.active){color:var(--cream);text-de
 html body :is(.hero,.page-hero,.contact-wrap){background-color:var(--slate)}
 html body :is(.hero,.page-hero,.contact-wrap,.philosophy-strip,.approach)::before,
 html body :is(.hero,.page-hero,.contact-wrap)::after{content:none}
-html body .page-hero{background-image:url(starr-ibis.svg);background-repeat:no-repeat;background-size:auto 86%;background-position:right 4% center}
+html body .page-hero{background-image:url(starr-ibis.svg);background-repeat:no-repeat;background-size:auto 78%;background-position:right 4% bottom 24px}
 html body .page-hero :is(.page-title,.page-subtitle){max-width:min(760px,55vw)}
 html body .page-title{font-size:clamp(44px,6vw,84px);line-height:1;color:var(--cream)}
 html body .page-subtitle{font-size:19px;color:var(--cream)}
@@ -125,7 +125,7 @@ html body :focus-visible{outline:3px solid var(--spruce);outline-offset:3px;box-
 }
 @media(max-width:1100px) and (min-width:701px){
   html body .hero-ibis{height:78%;max-width:34vw}
-  html body .page-hero{background-size:auto 70%;background-position:right 3% center}
+  html body .page-hero{background-size:auto 64%;background-position:right 3% bottom 24px}
 }
 @media(max-width:700px){
   html body .hero-inner{padding:40px 24px 64px}
