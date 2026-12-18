@@ -131,6 +131,7 @@ html body :focus-visible{outline:3px solid var(--spruce);outline-offset:3px;box-
   html body .hero-inner{padding:40px 24px 64px}
   html body .hero-ibis{position:static;display:block;height:auto;max-width:none;width:150px;transform:none;margin:32px 24px 0}
   html body .page-hero{background-image:none}
+  html body .page-hero :is(.page-title,.page-subtitle){max-width:none}
   html body .creds-row{padding:32px 24px}
   html body .creds-row-inner{grid-template-columns:1fr}
   html body .creds-row .hero-photo{grid-row:auto}
