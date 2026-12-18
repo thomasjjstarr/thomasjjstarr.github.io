@@ -96,6 +96,7 @@ html body .artifact-nav{background:var(--slate)}
 html body .artifact-tab{font-size:16px;color:var(--cream);border-bottom:0}
 html body .artifact-tab.active{background:var(--cream);color:var(--spruce)}
 html body :is(.decision-num,.case-banner-tag,.case-meta-label,.alc-tag,.framework-table th){color:var(--cream)}
+html body :is(.case-banner-tag,.case-meta-label,.app-launch-text .alc-tag,.framework-table th){font-size:14px;font-weight:700}
 html body :is(.embed-wrap,.case-banner,.app-launch-card)::before,
 html body :is(.embed-wrap,.case-banner,.app-launch-card)::after{content:none}
 html body .case-meta-item{border-left-color:rgba(244,240,227,.3)}
@@ -165,7 +166,7 @@ html body .artifact-subtitle{max-width:66ch}
 
 /* Fix pass, Dec 18: tighter homepage rhythm and a TeacherOS panel sized to its card. */
 @media(min-width:769px){
-  html body :is(.what-i-do,.featured,.philosophy-strip,.cta-close){padding-top:80px;padding-bottom:80px}
+  html body :is(.what-i-do,.featured,.philosophy-strip,.cta-close){padding-top:64px;padding-bottom:64px}
   html body .stats{padding-bottom:72px}
 }
 html body .section-lead{margin-bottom:40px}
@@ -183,7 +184,7 @@ html body .tos-mini-cap{font-size:14px}
 html body .tos-mini-row span{color:var(--spruce)}
 html body .embed-wrap .embed-label{color:var(--cream)}
 /* Working together and proof sections on the homepage; FAQ on contact. */
-html body :is(.working,.proof){background:var(--cream);padding:80px 60px}
+html body :is(.working,.proof){background:var(--cream);padding:64px 60px}
 html body .working{padding-top:0}
 html body .services-list dt a{color:var(--spruce);text-underline-offset:4px}
 html body .todo{background:var(--cream-mid);outline:2px dashed var(--spruce);outline-offset:2px;padding:0 4px}
