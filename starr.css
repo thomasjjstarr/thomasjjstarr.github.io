@@ -100,15 +100,17 @@ html body :is(.case-banner-tag,.case-meta-label,.app-launch-text .alc-tag,.frame
 html body :is(.embed-wrap,.case-banner,.app-launch-card)::before,
 html body :is(.embed-wrap,.case-banner,.app-launch-card)::after{content:none}
 html body .case-meta-item{border-left-color:rgba(244,240,227,.3)}
-/* Wrap the tabs on wide screens so there is no scroll bar; swipe on phones. */
-@media(min-width:701px){html body .artifact-nav-inner{flex-wrap:wrap;overflow:visible;padding:8px 40px}html body .artifact-tab{padding:12px 18px}}
+/* Wrap the tabs at every width so all eight show; on phones the taller bar stops sticking. */
+html body .artifact-nav-inner{flex-wrap:wrap;overflow:visible;padding:8px 40px}
+html body .artifact-tab{padding:12px 18px}
+@media(max-width:700px){html body .artifact-nav{position:static}html body .artifact-nav-inner{padding:8px 16px}html body .artifact-tab{padding:10px 12px;font-size:15px}}
 
 /* ── Spruce band: the quote, then the big 12 ── */
 html body .philosophy-strip{background:var(--spruce);padding-bottom:48px}
 html body p.philosophy-quote{background:transparent;color:var(--cream);padding:0;font-style:normal;font-weight:600;font-size:clamp(30px,3.4vw,46px);line-height:1.2;border-left:6px solid var(--brass);padding-left:28px}
 html body p.philosophy-quote span{color:inherit}
 html body .philosophy-text{color:var(--cream)}
-html body .stats{background:var(--spruce);padding:24px 60px 96px}
+html body .stats{background:var(--spruce);padding:24px 60px 50px}
 html body .stats-line{color:var(--cream);font-size:20px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(244,240,227,.18);padding-top:40px}
 html body .stats-line strong{font-size:clamp(120px,16vw,200px);line-height:.8;color:var(--brass);margin:0;vertical-align:0;font-variant-numeric:lining-nums tabular-nums}
 
@@ -144,7 +146,7 @@ html body :focus-visible{outline:3px solid var(--spruce);outline-offset:3px;box-
   html body .creds-row-inner{grid-template-columns:1fr}
   html body .creds-row .hero-photo{grid-row:auto}
   html body .creds-row .cred-item{padding:12px 0 0;border-left:0;border-top:1px solid var(--cream-mid)}
-  html body .stats{padding:16px 24px 72px}
+  html body .stats{padding:16px 24px 50px}
   html body p.philosophy-quote{padding-left:20px}
 }
 html body :is(.deliverables,.exp-bullets) li::before{content:'\2022';color:var(--slate);font-size:inherit}
@@ -165,34 +167,43 @@ html body div.contact-form .form-input:focus{border-color:var(--spruce);box-shad
 html body .artifact-subtitle{max-width:66ch}
 
 /* Fix pass, Dec 18: tighter homepage rhythm and a TeacherOS panel sized to its card. */
-@media(min-width:769px){
-  html body :is(.what-i-do,.featured,.philosophy-strip,.cta-close){padding-top:64px;padding-bottom:64px}
-  html body .stats{padding-bottom:72px}
-}
+/* Fix pass 2: about 30% less space between sections on every page. */
+html body :is(.what-i-do,.featured,.philosophy-strip,.cta-close){padding-top:44px;padding-bottom:44px}
+html body :is(.page-hero,.contact-wrap){padding-top:118px;padding-bottom:70px}
+html body :is(.bio,.phil-body){padding-top:84px;padding-bottom:84px}
+html body :is(.credentials,.approach,.resume-body){padding-top:70px;padding-bottom:70px}
+html body .skills-body{padding-top:56px;padding-bottom:56px}
+html body .artifact-section{padding-top:56px!important;padding-bottom:56px!important}
+html body .site-footer{padding-top:42px}
+html body .footer-inner{padding-bottom:34px}
+@media(max-width:900px){html body .phil-body{padding-top:56px;padding-bottom:56px}}
 html body .section-lead{margin-bottom:40px}
 html body .featured-grid{margin-top:40px;gap:64px}
 html body .featured-grid + .featured-grid{margin-top:72px}
-html body .featured-visual.tos-mini{aspect-ratio:auto;padding:40px}
+html body .featured-visual.tos-mini{aspect-ratio:auto;padding:16px}
 html body .tos-mini-card{max-width:none;padding:24px 28px}
 html body .tos-mini-head{font-size:16px}
 html body .tos-mini-head strong{font-size:19px}
 html body .tos-mini-head span,html body .tos-mini-row span{font-size:14px}
-html body .tos-mini-row{font-size:17px;padding:10px 0}
+html body .tos-mini-row{font-size:17px;padding:10px 0;white-space:normal;display:flex;align-items:baseline}
+html body .tos-mini-row :is(b,i){flex:none}
 html body .tos-mini-row b{width:48px}
 html body .tos-mini-row i{width:38px}
 html body .tos-mini-cap{font-size:14px}
 html body .tos-mini-row span{color:var(--spruce)}
 html body .embed-wrap .embed-label{color:var(--cream)}
 /* Working together and proof sections on the homepage; FAQ on contact. */
-html body :is(.working,.proof){background:var(--cream);padding:64px 60px}
+html body :is(.working,.proof){background:var(--cream);padding:44px 60px}
 html body .working{padding-top:0}
 html body .services-list dt a{color:var(--spruce);text-underline-offset:4px}
 html body .todo{background:var(--cream-mid);outline:2px dashed var(--spruce);outline-offset:2px;padding:0 4px}
-html body .faq{background:var(--cream);padding:80px 60px}
+html body .faq{background:var(--cream);padding:56px 60px}
 html body .faq-inner{max-width:900px;margin:0 auto}
 html body .faq details{border-top:1px solid var(--cream-mid);padding:18px 0}
 html body .faq details:last-of-type{border-bottom:1px solid var(--cream-mid)}
 html body .faq summary{font-size:19px;font-weight:700;color:var(--spruce);cursor:pointer}
 html body .faq details p{margin-top:10px;max-width:66ch;color:var(--ink)}
 html body .form-note{font-size:15px;color:var(--slate);margin-bottom:4px}
-@media(max-width:768px){html body :is(.working,.proof,.faq){padding-left:24px;padding-right:24px}html body .faq{padding-top:56px;padding-bottom:56px}}
+@media(max-width:768px){html body :is(.working,.proof,.faq){padding-left:24px;padding-right:24px}}
+html body .featured-shot.shot-whole{aspect-ratio:auto}
+html body .featured-shot.shot-whole img{height:auto}
