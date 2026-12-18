@@ -100,10 +100,13 @@ html body :is(.case-banner-tag,.case-meta-label,.app-launch-text .alc-tag,.frame
 html body :is(.embed-wrap,.case-banner,.app-launch-card)::before,
 html body :is(.embed-wrap,.case-banner,.app-launch-card)::after{content:none}
 html body .case-meta-item{border-left-color:rgba(244,240,227,.3)}
-/* Wrap the tabs at every width so all eight show; on phones the taller bar stops sticking. */
-html body .artifact-nav-inner{flex-wrap:wrap;overflow:visible;padding:8px 40px}
-html body .artifact-tab{padding:12px 18px}
-@media(max-width:700px){html body .artifact-nav{position:static}html body .artifact-nav-inner{padding:8px 16px}html body .artifact-tab{padding:10px 12px;font-size:15px}}
+/* Tabs in even rows (four across, two on tablets) whose text lines up with the page; on phones the bar stops sticking.
+   scroll-margin keeps a heading that is scrolled to from landing under the sticky bars. */
+html body .artifact-nav-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;max-width:1320px;padding:6px 46px}
+html body .artifact-tab{padding:8px 14px;text-align:left;white-space:normal}
+html body .artifact-section :is(h2,h3,h4){scroll-margin-top:172px}
+@media(max-width:900px){html body .artifact-nav-inner{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 20px}}
+@media(max-width:700px){html body .artifact-nav{position:static}html body .artifact-nav-inner{padding:6px 20px}html body .artifact-tab{padding:8px 12px;font-size:15px}html body .artifact-section :is(h2,h3,h4){scroll-margin-top:84px}}
 
 /* ── Spruce band: the quote, then the big 12 ── */
 html body .philosophy-strip{background:var(--spruce);padding-bottom:48px}
@@ -170,7 +173,9 @@ html body .artifact-subtitle{max-width:66ch}
 /* Fix pass 2: about 30% less space between sections on every page. */
 html body :is(.what-i-do,.featured,.philosophy-strip,.cta-close){padding-top:44px;padding-bottom:44px}
 html body :is(.page-hero,.contact-wrap){padding-top:118px;padding-bottom:70px}
-html body :is(.bio,.phil-body){padding-top:84px;padding-bottom:84px}
+html body .phil-body{padding-top:84px;padding-bottom:84px}
+html body .bio{padding-top:64px;padding-bottom:64px}
+html body .bio-inner > div:last-child > :last-child{margin-bottom:0}
 html body :is(.credentials,.approach,.resume-body){padding-top:70px;padding-bottom:70px}
 html body .skills-body{padding-top:56px;padding-bottom:56px}
 html body .artifact-section{padding-top:56px!important;padding-bottom:56px!important}
@@ -214,3 +219,8 @@ html body .why-ibis .approach-heading{margin-bottom:36px}
 html body .why-list{list-style:none;margin:0;padding:0;display:grid;gap:32px}
 html body .why-num{font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:16px;font-weight:700;margin-right:10px}
 @media(max-width:900px){html body .why-grid{grid-template-columns:1fr;gap:32px}html body .why-ibis-mark{max-width:160px;justify-self:start}}
+/* Projects: TeacherOS copy beside its case study card, so no half of the panel sits empty. */
+html body .tos-split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:center}
+html body .tos-split .artifact-subtitle{margin-bottom:0}
+html body .tos-split .app-launch-card{flex-direction:column;align-items:flex-start;gap:24px;padding:40px;margin:0}
+@media(max-width:900px){html body .tos-split{grid-template-columns:1fr;gap:32px}}
