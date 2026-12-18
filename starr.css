@@ -102,11 +102,12 @@ html body :is(.embed-wrap,.case-banner,.app-launch-card)::after{content:none}
 html body .case-meta-item{border-left-color:rgba(244,240,227,.3)}
 /* Tabs in even rows (four across, two on tablets) whose text lines up with the page; on phones the bar stops sticking.
    scroll-margin keeps a heading that is scrolled to from landing under the sticky bars. */
-html body .artifact-nav-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;max-width:1320px;padding:6px 46px}
-html body .artifact-tab{padding:8px 14px;text-align:left;white-space:normal;justify-self:start}
-html body .artifact-section :is(h2,h3,h4){scroll-margin-top:172px}
-@media(max-width:900px){html body .artifact-nav-inner{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 20px}}
-@media(max-width:700px){html body .artifact-nav{position:static}html body .artifact-nav-inner{padding:6px 20px}html body .artifact-tab{padding:8px 12px;font-size:15px}html body .artifact-section :is(h2,h3,h4){scroll-margin-top:84px}}
+html body .artifact-nav-inner{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;overflow:visible;max-width:1320px;padding:6px 46px}
+html body .artifact-tab{padding:8px 14px;text-align:left;justify-self:start}
+html body :is(.artifact-section,.artifact-section :is(h2,h3,h4)){scroll-margin-top:172px}
+@media(max-width:960px){html body .artifact-nav-inner{grid-template-columns:repeat(2,auto);justify-content:start;column-gap:24px;padding:6px 20px}html body :is(.artifact-section,.artifact-section :is(h2,h3,h4)){scroll-margin-top:240px}}
+@media(max-width:500px){html body .artifact-tab{white-space:normal}}
+@media(max-width:700px){html body .artifact-nav{position:static}html body .artifact-nav-inner{padding:6px 20px}html body .artifact-tab{padding:8px 12px;font-size:15px}html body :is(.artifact-section,.artifact-section :is(h2,h3,h4)){scroll-margin-top:84px}}
 
 /* ── Spruce band: the quote, then the big 12 ── */
 html body .philosophy-strip{background:var(--spruce);padding-bottom:48px}

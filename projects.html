@@ -812,7 +812,8 @@ function showArtifact(id, btn) {
   btn.classList.add('active');
   if (history.replaceState) history.replaceState(null, '', '#' + id);
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: document.querySelector('.artifact-nav').offsetTop - 68, behavior: calm ? 'auto' : 'smooth' });
+  // Land the panel just below the site bar and the tab bar, whatever height the tabs wrap to.
+  window.scrollTo({ top: document.getElementById(id).getBoundingClientRect().top + window.scrollY - 68 - document.querySelector('.artifact-nav').offsetHeight, behavior: calm ? 'auto' : 'smooth' });
 }
 // Open the tab named in the link, e.g. projects.html#stem-club
 (function () {
