@@ -60,7 +60,8 @@ Thomas's rule, in his words:
 | `arcade-castle-passages.js` | Castle hidden passages and their three mini games; teacher test panel |
 | `arcade-art.js` | Shared pixel icons and the reacting alien (all arcade pages) |
 | `arcade-fx.js` | Shared visual effects for the drill games, menus and Blaster (visual only, no storage) |
-| `fonts/` | Self-hosted fonts: `arcade.css` (Press Start 2P, Outfit) for arcade pages, `portfolio.css` (Cormorant Garamond, Outfit) for portfolio pages, woff2 files, `OFL.txt` license |
+| `starr.css` | Shared Starr design layer for the seven portfolio pages, linked after each page's own styles (not used by the arcade) |
+| `fonts/` | Self-hosted fonts: `arcade.css` (Press Start 2P, Outfit) for arcade pages, `portfolio.css` (Cormorant Garamond, Atkinson Hyperlegible Next) for portfolio pages, woff2 files, `OFL.txt` license |
 | `Rise360-Math/` | Exported Rise 360 course; don't edit by hand |
 | `tests/` | Saved checks (not published; see below) |
 | `_config.yml` | Keeps `CLAUDE.md` and `tests/` off the published site |

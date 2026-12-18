@@ -1,0 +1,141 @@
+/* Starr design layer, shared by the seven portfolio pages (not the arcade).
+   Loaded after each page's own <style>, so it wins at equal specificity.
+   Color roles:
+     cream  #F4F0E3  page ground
+     spruce #18372F  headings, buttons, nav, footer, dark bands
+     slate  #3E5759  hero and page headers; small labels on cream (6.8:1)
+     brass  #C5A771  large accents only: the ibis, thick rules, the big 12.
+                     Never text on cream (2.0:1); on slate only 24px and up (3.4:1).
+   Type: Cormorant Garamond 600 for headlines, Atkinson Hyperlegible Next for the rest. */
+
+:root{
+  --spruce:#18372F;--slate:#3E5759;--cream:#F4F0E3;--brass:#C5A771;--ink:#17241F;
+  /* Retire the off-palette dark and light golds: small text that used them
+     becomes slate on cream and cream on dark. */
+  --gold-dim:#3E5759;--gold-text:#F4F0E3;--gold-lite:#F4F0E3;
+  --white:#F4F0E3;--cream-mid:#E6E0CF;--text-mid:#33423D;--text-lite:#4A5853;
+}
+
+/* ── Type ── */
+html body{font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:17px;line-height:1.6;color:var(--ink)}
+html body *{text-transform:none!important;letter-spacing:normal!important}
+html body :is(h1,h2,h3,.hero-name,.page-title,.section-heading,.approach-heading,.bio-heading,.featured-title,.artifact-title,.phil-h2,.tos-cta-title,.footer-name){font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:-0.01em!important}
+html body :is(h1,h2,h3,.hero-name,.page-title,.section-heading,.approach-heading,.bio-heading,.phil-h2) :is(em,span){font-style:normal;color:inherit}
+html body :is(.section-lead,.featured-desc,.bio-text,.phil-text,.philosophy-text,.page-subtitle,.service-row dd){max-width:66ch}
+
+/* Labels above headings: keep the words, drop the caps, tracking and brass hairline. */
+html body :is(.hero-eyebrow,.page-eyebrow,.section-eyebrow,.approach-eyebrow,.bio-section-label,.phil-section-label,.embed-label,.col-label)::before{content:none}
+html body :is(.section-eyebrow,.bio-section-label,.phil-section-label,.embed-label,.col-label,.meta-label,.cred-card-type,.artifact-num){font-size:15px;font-weight:700;color:var(--slate)}
+html body :is(.page-eyebrow,.approach-eyebrow){font-size:16px;font-weight:700;color:var(--cream)}
+
+/* ── Nav ── */
+html body .site-nav{background:var(--spruce);backdrop-filter:none;border-bottom:4px solid var(--brass)}
+html body .nav-links a{font-size:16px;color:rgba(244,240,227,.82)}
+html body :is(.nav-links a:hover,.nav-links a.active){color:var(--cream);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* ── Page headers: slate field, brass ibis drawn large off the right edge ── */
+html body :is(.hero,.page-hero,.contact-wrap){background-color:var(--slate)}
+html body :is(.hero,.page-hero,.contact-wrap,.philosophy-strip,.approach)::before,
+html body :is(.hero,.page-hero,.contact-wrap)::after{content:none}
+html body .page-hero{background-image:url(starr-ibis.svg);background-repeat:no-repeat;background-size:auto 150%;background-position:right -4% center}
+html body .page-title{font-size:clamp(44px,6vw,84px);line-height:1;color:var(--cream)}
+html body .page-subtitle{font-size:19px;color:var(--cream)}
+
+/* Home hero */
+html body .hero{min-height:auto;padding-top:72px}
+html body .hero-inner{display:block;padding:120px 60px 112px;max-width:1200px}
+html body .hero-inner > div{max-width:600px;position:relative;z-index:2}
+html body .hero-ibis{position:absolute;z-index:1;right:-3%;top:50%;width:auto;height:118%;max-width:min(44vw,700px);object-fit:contain;object-position:right center;margin:0;transform:translateY(-50%);animation:ibis-draw 1.6s cubic-bezier(.6,.1,.2,1) .2s both}
+@keyframes ibis-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+html body .hero-eyebrow{font-size:18px;font-weight:700;color:var(--cream);margin-bottom:20px}
+html body .hero-name{font-size:clamp(56px,8.4vw,124px);line-height:.92;letter-spacing:-0.02em!important;color:var(--cream);margin-bottom:28px}
+html body .hero-title{font-size:16px;color:var(--cream);margin-bottom:12px}
+html body .hero-desc{font-family:'Atkinson Hyperlegible Next',sans-serif;font-style:normal;font-size:20px;color:var(--cream);border-left:0;padding-left:0;margin-bottom:40px}
+
+/* Credentials row under the home hero */
+html body .creds-row{background:var(--cream);border-bottom:1px solid var(--cream-mid);padding:40px 60px}
+html body .creds-row-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:96px repeat(4,1fr);gap:32px;align-items:start}
+html body .creds-row .hero-photo{width:96px;height:96px;margin:0;border:0}
+html body .creds-row .cred-item{display:block;margin:0;padding:0 0 0 20px;border:0;border-left:1px solid var(--cream-mid)}
+html body .creds-row p.cred-label{font-size:15px;font-weight:700;color:var(--slate);margin-bottom:4px}
+html body .creds-row .cred-text{font-size:16px;color:var(--ink);line-height:1.45}
+
+/* ── Buttons: spruce on light, cream on dark. No arrows, no lift. ── */
+html body :is(.btn-primary,.btn-outline,.btn-navy,.btn-outline-navy,.btn-dl,.btn-gold,.app-launch-btn){font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:16px;font-weight:700;padding:14px 28px;border-radius:2px;transform:none;transition:background-color .15s,color .15s}
+html body :is(.btn-navy,.btn-dl,.btn-gold){background:var(--spruce);color:var(--cream);border:2px solid var(--spruce)}
+html body :is(.btn-navy,.btn-dl,.btn-gold):hover{background:var(--slate);border-color:var(--slate);transform:none}
+html body .btn-outline-navy{border:2px solid var(--spruce);color:var(--spruce);padding:14px 28px}
+html body .btn-outline-navy:hover{background:var(--spruce);color:var(--cream)}
+html body :is(.btn-primary,.hero .btn-primary,.app-launch-btn){background:var(--cream);color:var(--spruce);border:2px solid var(--cream)}
+html body :is(.btn-primary,.hero .btn-primary,.app-launch-btn):hover{background:transparent;color:var(--cream);transform:none}
+html body :is(.btn-outline,.hero .btn-outline){border:2px solid rgba(244,240,227,.7);color:var(--cream)}
+html body :is(.btn-outline,.hero .btn-outline):hover{border-color:var(--cream);background:rgba(244,240,227,.12);color:var(--cream)}
+
+html body .page-hero .btn-dl{background:var(--cream);color:var(--spruce);border-color:var(--cream)}
+html body .page-hero .btn-dl:hover{background:transparent;color:var(--cream);border-color:var(--cream)}
+html body .page-hero:has(.btn-dl) .page-hero-inner{flex-direction:column;align-items:flex-start}
+
+/* ── Flat panels instead of the card kit ── */
+html body :is(.hero-card,.featured-grid > div:last-child,p.philosophy-quote,.tos-mini-card,div.contact-form){box-shadow:none;border-top:0}
+html body .featured-grid > div:last-child{background:transparent;padding:0}
+html body :is(.featured-visual,.bio-photo-frame,.app-launch-card)::after,
+html body .featured-visual::before{content:none}
+html body :is(.featured-shot:hover img,.service-card:hover,.grid-card:hover,.cred-card:hover,.approach-card:hover){transform:none}
+html body :is(.service-card,.grid-card)::before{content:none}
+html body :is(.featured-tag,.artifact-badge){background:transparent;color:var(--slate);border:1px solid var(--slate);font-size:14px;font-weight:700;padding:4px 12px}
+html body .featured-tag.tag-dev{color:var(--slate);border-color:var(--slate)}
+html body :is(.cred-grid,.three-grid,.feature-row,.skills-grid){background:var(--cream-mid)}
+html body .featured-visual{background:var(--spruce)}
+html body .pull-quote{border-left-width:6px;border-left-color:var(--brass);background:transparent}
+html body .pull-quote p{font-style:normal}
+html body .bio-pull{font-style:normal;border-left-width:6px}
+
+/* ── Project tabs ── */
+html body .artifact-tab{font-size:16px}
+html body .artifact-tab.active{color:var(--cream);border-bottom:4px solid var(--brass)}
+html body .decision-num{color:var(--brass)}
+
+/* ── Spruce band: the quote, then the big 12 ── */
+html body .philosophy-strip{background:var(--spruce);padding-bottom:48px}
+html body p.philosophy-quote{background:transparent;color:var(--cream);padding:0;font-style:normal;font-weight:600;font-size:clamp(30px,3.4vw,46px);line-height:1.2;border-left:6px solid var(--brass);padding-left:28px}
+html body p.philosophy-quote span{color:inherit}
+html body .philosophy-text{color:var(--cream)}
+html body .stats{background:var(--spruce);padding:24px 60px 96px}
+html body .stats-line{color:var(--cream);font-size:20px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(244,240,227,.18);padding-top:40px}
+html body .stats-line strong{font-size:clamp(120px,16vw,200px);line-height:.8;color:var(--brass);margin:0;vertical-align:0}
+
+/* ── Closing call and footer ── */
+html body .cta-close{text-align:left}
+html body .cta-close :is(.section-heading,.section-lead){margin-left:0}
+html body :is(.cta-close .section-eyebrow,.cta-actions){justify-content:flex-start}
+html body .site-footer{background:var(--spruce);border-top:0}
+html body .site-footer a,html body .footer-right a,html body .footer-nav a{color:var(--cream)}
+html body .site-footer a:hover{text-decoration:underline;text-underline-offset:4px}
+html body :is(.footer-title,.footer-bottom,.footer-right p){color:rgba(244,240,227,.82)}
+
+/* ── Keyboard focus and skip link ── */
+html body .skip-link{font-family:'Atkinson Hyperlegible Next',sans-serif;background:var(--cream);color:var(--spruce);border-top-color:var(--brass)}
+html body :focus-visible{outline:3px solid var(--spruce);outline-offset:3px;box-shadow:0 0 0 6px var(--cream)}
+
+/* ── Smaller screens ── */
+@media(max-width:900px){
+  html body .creds-row-inner{grid-template-columns:72px 1fr 1fr;gap:20px}
+  html body .creds-row .hero-photo{width:72px;height:72px;grid-row:span 2}
+}
+@media(max-width:1100px) and (min-width:701px){
+  html body .hero-ibis{height:78%;max-width:34vw}
+  html body .page-hero{background-size:auto 100%;background-position:right -38% center}
+}
+@media(max-width:700px){
+  html body .hero-inner{padding:40px 24px 64px}
+  html body .hero-ibis{position:static;display:block;height:auto;max-width:none;width:150px;transform:none;margin:32px 24px 0}
+  html body .page-hero{background-image:none}
+  html body .creds-row{padding:32px 24px}
+  html body .creds-row-inner{grid-template-columns:1fr}
+  html body .creds-row .hero-photo{grid-row:auto}
+  html body .creds-row .cred-item{padding:12px 0 0;border-left:0;border-top:1px solid var(--cream-mid)}
+  html body .stats{padding:16px 24px 72px}
+  html body p.philosophy-quote{padding-left:20px}
+}
+@media(prefers-reduced-motion:reduce){html body .hero-ibis{animation:none}}
+html body :is(.deliverables,.exp-bullets) li::before{content:'\2022';color:var(--slate);font-size:inherit}

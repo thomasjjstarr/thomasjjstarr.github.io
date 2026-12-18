@@ -27,7 +27,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#18372F;--navy-mid:#21443A;--gold:#C5A771;--gold-lite:#D4BC8E;--gold-dim:#76602F;--cream:#F4F0E3;--cream-mid:#EAE4D3;--white:#ffffff;--text:#17241F;--text-mid:#3A4844;--text-lite:#56645F}
-body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+body{font-family:'Atkinson Hyperlegible Next',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
 .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(24,55,47,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(197,167,113,0.15)}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
 .nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;text-decoration:none}
@@ -95,7 +95,7 @@ html body .phil-principle-num{color:#E2D3B4}
 html body .phil-lead{background:#fff;box-shadow:0 18px 48px rgba(18,42,36,.12)}
 
 /* ── Accessibility: skip link, visible keyboard focus, reduced motion ── */
-.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#18372F;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #C5A771;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#18372F;font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #C5A771;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .skip-link:focus{top:12px}
 :focus-visible{outline:2px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 5px #18372F}
 #main:focus{outline:none;box-shadow:none}
@@ -104,7 +104,7 @@ html body .phil-lead{background:#fff;box-shadow:0 18px 48px rgba(18,42,36,.12)}
 .btn-primary:hover{background:var(--gold-lite)}
 .phil-text strong{font-weight:600;color:var(--navy)}
 .tos-figure{margin:56px 0}
-.tos-mock{background:var(--cream);border:1px solid var(--cream-mid);border-radius:12px;padding:20px;box-shadow:0 18px 48px rgba(18,42,36,.10);font-family:'Outfit',sans-serif}
+.tos-mock{background:var(--cream);border:1px solid var(--cream-mid);border-radius:12px;padding:20px;box-shadow:0 18px 48px rgba(18,42,36,.10);font-family:'Atkinson Hyperlegible Next',sans-serif}
 .tos-week{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:4px 4px 14px}
 .tos-week-title{font-weight:600;color:var(--navy);font-size:15px}
 .tos-week-meta{font-size:13px;color:var(--text-lite)}
@@ -137,6 +137,7 @@ html body .phil-lead{background:#fff;box-shadow:0 18px 48px rgba(18,42,36,.12)}
 .tos-cta-text{font-size:15px;font-weight:300;color:rgba(255,255,255,.75);line-height:1.7;max-width:520px;margin:0 auto 28px}
 @media(max-width:700px){.tos-layers,.tos-tiers{grid-template-columns:1fr}.tos-day{width:48px}.tos-cta{padding:40px 24px}}
 </style>
+<link href="starr.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -221,7 +222,7 @@ html body .phil-lead{background:#fff;box-shadow:0 18px 48px rgba(18,42,36,.12)}
     <div class="tos-cta">
       <p class="tos-cta-title">Interested in TeacherOS?</p>
       <p class="tos-cta-text">I'd love to talk with teachers who want to try it, schools interested in a pilot, and publishers curious about connecting their curriculum.</p>
-      <a href="contact.html" class="btn-primary">Get in Touch →</a>
+      <a href="contact.html" class="btn-primary">Get in Touch</a>
     </div>
   </div>
 </section>

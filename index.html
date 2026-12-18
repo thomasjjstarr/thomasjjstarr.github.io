@@ -32,7 +32,7 @@
   --cream:#F4F0E3;--cream-mid:#EAE4D3;
   --white:#ffffff;--text:#17241F;--text-mid:#3A4844;--text-lite:#56645F;
 }
-body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+body{font-family:'Atkinson Hyperlegible Next',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
 
 /* ── NAV ── */
 .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(24,55,47,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(197,167,113,0.15)}
@@ -185,7 +185,7 @@ html body .hero-ibis{display:block;width:200px;height:auto;margin-bottom:32px}
 @media(max-width:768px){html body .featured-grid > div:last-child,html body p.philosophy-quote{padding:28px 24px}}
 
 /* ── Accessibility: skip link, visible keyboard focus, reduced motion ── */
-.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#18372F;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #C5A771;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#18372F;font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #C5A771;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .skip-link:focus{top:12px}
 :focus-visible{outline:2px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 5px #18372F}
 #main:focus{outline:none;box-shadow:none}
@@ -226,7 +226,7 @@ html body .featured-shot:hover img{transform:scale(1.02)}
 .stats-line strong{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;color:var(--navy);margin-right:10px;vertical-align:-4px}
 .hero-photo{display:block;width:112px;height:112px;object-fit:cover;object-position:top center;margin-bottom:24px;border:3px solid var(--cream-mid)}
 .tos-mini{text-decoration:none;align-items:center;justify-content:center;padding:32px}
-.tos-mini-card{background:#fff;width:100%;max-width:420px;padding:18px 20px;font-family:'Outfit',sans-serif;color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tos-mini-card{background:#fff;width:100%;max-width:420px;padding:18px 20px;font-family:'Atkinson Hyperlegible Next',sans-serif;color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .tos-mini-head{font-size:13px;color:var(--text-lite);padding-bottom:10px;border-bottom:1px solid #ece5d8;margin-bottom:6px}
 .tos-mini-head strong{color:var(--navy);font-size:15px;margin-right:6px}
 .tos-mini-head span{float:right;font-size:11px;background:#E6ECEA;color:var(--navy);padding:2px 8px}
@@ -238,6 +238,7 @@ html body .featured-shot:hover img{transform:scale(1.02)}
 .tos-mini-cap{font-size:11px;color:var(--text-lite);margin-top:10px}
 @media(max-width:768px){.stats{padding:48px 32px}.tos-mini{padding:20px}}
 </style>
+<link href="starr.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -260,9 +261,9 @@ html body .featured-shot:hover img{transform:scale(1.02)}
 </nav>
 
 <section class="hero" id="main" tabindex="-1">
+  <img class="hero-ibis" src="starr-ibis.svg" alt="" width="200" height="206">
   <div class="hero-inner">
     <div>
-      <img class="hero-ibis" src="starr-ibis.svg" alt="" width="200" height="206">
       <p class="hero-eyebrow">Starr: Intelligent Learning Architecture</p>
       <h1 class="hero-name">Training for<br><span>complex work.</span></h1>
       <p class="hero-title">M.S.Ed. Applied Learning Sciences &nbsp;·&nbsp; Ed.D. in Progress</p>
@@ -272,32 +273,34 @@ html body .featured-shot:hover img{transform:scale(1.02)}
         <a href="contact.html" class="btn-outline">Plan a project</a>
       </div>
     </div>
-    <div class="hero-card">
-      <img class="hero-photo" src="headshot.jpg" alt="Thomas Starr" width="400" height="400">
-      <p class="hero-card-label">Credentials &amp; Context</p>
-      <div class="cred-item">
-        <div>
-          <p class="cred-label">Education</p>
-          <p class="cred-text">M.S.Ed. Applied Learning Sciences<br>University of Miami</p>
-        </div>
+  </div>
+</section>
+
+<section class="creds-row" aria-label="Credentials &amp; Context">
+  <div class="creds-row-inner">
+    <img class="hero-photo" src="headshot.jpg" alt="Thomas Starr" width="400" height="400">
+    <div class="cred-item">
+      <div>
+        <p class="cred-label">Education</p>
+        <p class="cred-text">M.S.Ed. Applied Learning Sciences<br>University of Miami</p>
       </div>
-      <div class="cred-item">
-        <div>
-          <p class="cred-label">Doctoral Study</p>
-          <p class="cred-text">Ed.D. Instructional Design<br>National University · In Progress</p>
-        </div>
+    </div>
+    <div class="cred-item">
+      <div>
+        <p class="cred-label">Doctoral Study</p>
+        <p class="cred-text">Ed.D. Instructional Design<br>National University · In Progress</p>
       </div>
-      <div class="cred-item">
-        <div>
-          <p class="cred-label">Current Role</p>
-          <p class="cred-text">Instructional Designer (AI Learning Designer)<br>The DiSTI Corporation</p>
-        </div>
+    </div>
+    <div class="cred-item">
+      <div>
+        <p class="cred-label">Current Role</p>
+        <p class="cred-text">Instructional Designer (AI Learning Designer)<br>The DiSTI Corporation</p>
       </div>
-      <div class="cred-item">
-        <div>
-          <p class="cred-label">Location</p>
-          <p class="cred-text">Deltona, Florida</p>
-        </div>
+    </div>
+    <div class="cred-item">
+      <div>
+        <p class="cred-label">Location</p>
+        <p class="cred-text">Deltona, Florida</p>
       </div>
     </div>
   </div>
@@ -350,8 +353,8 @@ html body .featured-shot:hover img{transform:scale(1.02)}
           </div>
         </div>
         <div class="featured-actions">
-          <a href="teacheros.html" class="btn-navy">Learn About TeacherOS →</a>
-          <a href="contact.html" class="btn-outline-navy">Ask About TeacherOS →</a>
+          <a href="teacheros.html" class="btn-navy">Learn About TeacherOS</a>
+          <a href="contact.html" class="btn-outline-navy">Ask About TeacherOS</a>
         </div>
       </div>
     </div>
@@ -374,8 +377,8 @@ html body .featured-shot:hover img{transform:scale(1.02)}
           </div>
         </div>
         <div class="featured-actions">
-          <a href="math-arcade.html" target="_blank" rel="noopener" class="btn-navy">Play the Arcade →</a>
-          <a href="projects.html#mult-facts" class="btn-outline-navy">View Project →</a>
+          <a href="math-arcade.html" target="_blank" rel="noopener" class="btn-navy">Play the Arcade</a>
+          <a href="projects.html#mult-facts" class="btn-outline-navy">View Project</a>
         </div>
       </div>
     </div>
@@ -398,8 +401,8 @@ html body .featured-shot:hover img{transform:scale(1.02)}
           </div>
         </div>
         <div class="featured-actions">
-          <a href="https://cavesalonstudios.netlify.app/" target="_blank" rel="noopener" class="btn-navy">Visit the Site →</a>
-          <a href="projects.html#the-cave" class="btn-outline-navy">View Project →</a>
+          <a href="https://cavesalonstudios.netlify.app/" target="_blank" rel="noopener" class="btn-navy">Visit the Site</a>
+          <a href="projects.html#the-cave" class="btn-outline-navy">View Project</a>
         </div>
       </div>
     </div>
@@ -411,7 +414,7 @@ html body .featured-shot:hover img{transform:scale(1.02)}
     <p class="philosophy-quote">"Design is much more than decorating a PowerPoint.<br><span>It’s about building something to support learners."</span></p>
     <div>
       <p class="philosophy-text">I believe every design decision is a decision about who is centered, what is valued, and whose knowledge shapes the learning experience. My practice is grounded in backward design, evidence-based multimedia principles, and a commitment to genuine equity.</p>
-      <a href="philosophy.html" class="btn-primary">Read My Philosophy →</a>
+      <a href="philosophy.html" class="btn-primary">Read My Philosophy</a>
     </div>
   </div>
 </section>
@@ -426,8 +429,8 @@ html body .featured-shot:hover img{transform:scale(1.02)}
     <h2 class="section-heading">Have a learning problem worth solving?</h2>
     <p class="section-lead">Whether it's a training program, a curriculum project, or a conversation about AI in learning design, I'd be glad to hear from you.</p>
     <div class="cta-actions">
-      <a href="contact.html" class="btn-navy">Get in Touch →</a>
-      <a href="https://www.linkedin.com/in/thomas-starr-62734a213/" class="btn-outline-navy" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+      <a href="contact.html" class="btn-navy">Get in Touch</a>
+      <a href="https://www.linkedin.com/in/thomas-starr-62734a213/" class="btn-outline-navy" target="_blank" rel="noopener">Connect on LinkedIn</a>
     </div>
   </div>
 </section>

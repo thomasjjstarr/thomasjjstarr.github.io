@@ -27,7 +27,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#18372F;--navy-mid:#21443A;--gold:#C5A771;--gold-lite:#D4BC8E;--gold-dim:#76602F;--cream:#F4F0E3;--cream-mid:#EAE4D3;--white:#ffffff;--text:#17241F;--text-mid:#3A4844;--text-lite:#56645F;--lgray:#e8e8f0}
-body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+body{font-family:'Atkinson Hyperlegible Next',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
 .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(24,55,47,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(197,167,113,0.18)}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
 .nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;text-decoration:none}
@@ -49,7 +49,7 @@ body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);o
 .page-subtitle{font-size:16px;font-weight:300;color:rgba(255,255,255,0.75);margin-top:20px;max-width:560px;line-height:1.7}
 .artifact-nav{background:var(--navy-mid);border-bottom:1px solid rgba(197,167,113,0.18);position:sticky;top:68px;z-index:100}
 .artifact-nav-inner{max-width:1200px;margin:0 auto;padding:0 60px;display:flex;gap:0;overflow-x:auto}
-.artifact-tab{padding:18px 28px;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.75);text-decoration:none;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:'Outfit',sans-serif}
+.artifact-tab{padding:18px 28px;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.75);text-decoration:none;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:'Atkinson Hyperlegible Next',sans-serif}
 .artifact-tab:hover{color:rgba(255,255,255,0.8)}
 .artifact-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
 .artifact-section{display:none}
@@ -132,7 +132,7 @@ body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);o
 .app-launch-text .alc-tag{font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .app-launch-text .alc-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--white);line-height:1.2;margin-bottom:10px}
 .app-launch-text .alc-desc{font-size:14px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.7;max-width:520px}
-.app-launch-btn{flex-shrink:0;background:var(--gold);color:var(--navy);font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:16px 32px;text-decoration:none;display:inline-block;transition:background 0.2s;white-space:nowrap}
+.app-launch-btn{flex-shrink:0;background:var(--gold);color:var(--navy);font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:16px 32px;text-decoration:none;display:inline-block;transition:background 0.2s;white-space:nowrap}
 .app-launch-btn:hover{background:var(--gold-lite)}
 .feature-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--gold);margin-bottom:48px}
 .feature-card{background:var(--cream);padding:28px 24px}
@@ -202,12 +202,13 @@ html body .case-study-card{background:#fff;border:none;border-top:3px solid var(
 html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(18,42,36,.16)}
 
 /* ── Accessibility: skip link, visible keyboard focus, reduced motion ── */
-.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#18372F;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #C5A771;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#18372F;font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #C5A771;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .skip-link:focus{top:12px}
 :focus-visible{outline:2px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 5px #18372F}
 #main:focus{outline:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
+<link href="starr.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -265,7 +266,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
         <p class="alc-title">AI assisted lesson building, teacher in charge</p>
         <p class="alc-desc">See how TeacherOS paces a year, drafts plans and keeps every decision with the teacher.</p>
       </div>
-      <a href="teacheros.html" class="app-launch-btn">See TeacherOS →</a>
+      <a href="teacheros.html" class="app-launch-btn">See TeacherOS</a>
     </div>
   </div>
 </section>
@@ -458,7 +459,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
         <p class="alc-title">Enter the Math Arcade: six games, one progression system</p>
         <p class="alc-desc">No login. No download. Students pick a game, earn XP toward eight ranks, unlock badges, chase high scores, and build fact fluency across all four operations. Progress saves to their device.</p>
       </div>
-      <a href="math-arcade.html" target="_blank" class="app-launch-btn">Enter Arcade →</a>
+      <a href="math-arcade.html" target="_blank" class="app-launch-btn">Enter Arcade</a>
     </div>
 
     <!-- Feature cards -->
@@ -595,7 +596,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
         <p class="alc-title">Visit The Cave Salon Studios</p>
         <p class="alc-desc">See both locations and try the tour request form.</p>
       </div>
-      <a href="https://cavesalonstudios.netlify.app/" target="_blank" rel="noopener" class="app-launch-btn">Visit Site →</a>
+      <a href="https://cavesalonstudios.netlify.app/" target="_blank" rel="noopener" class="app-launch-btn">Visit Site</a>
     </div>
 
     <div class="photo-pair">
@@ -708,7 +709,7 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
         <p class="alc-title">Launch the full Rise 360 course in a new tab</p>
         <p class="alc-desc">Built in Articulate Rise 360 and hosted independently. Opens in a new tab since Rise's interactive elements are best experienced in their own window.</p>
       </div>
-      <a href="Rise360-Math/content/" target="_blank" class="app-launch-btn">Launch Module →</a>
+      <a href="Rise360-Math/content/" target="_blank" class="app-launch-btn">Launch Module</a>
     </div>
 
     <div class="two-col">
@@ -769,21 +770,21 @@ html body .case-study-card:hover{background:#fffdf9;box-shadow:0 16px 40px rgba(
       <div>
         <p class="pdf-title">Designing With Purpose</p>
         <p class="pdf-desc">Applying backward design and Mayer's five multimedia principles to professional portfolio development, with specific design applications and violations to avoid.</p>
-        <p class="pdf-link">View Paper →</p>
+        <p class="pdf-link">View Paper</p>
       </div>
     </a>
     <a href="#" class="pdf-card">
       <div>
         <p class="pdf-title">Designing With Integrity</p>
         <p class="pdf-desc">A seven-criterion rubric for evaluating portfolio design against ethical design, universal design, and DEI principles, with an honest self-assessment applying it to this portfolio.</p>
-        <p class="pdf-link">View Paper →</p>
+        <p class="pdf-link">View Paper</p>
       </div>
     </a>
     <a href="#" class="pdf-card">
       <div>
         <p class="pdf-title">Grade 5 States of Matter: Project Management Plan</p>
         <p class="pdf-desc">A complete project management suite: WBS, schedule, communication plan, stakeholder email, risk assessment, closure report, and future trends reflection.</p>
-        <p class="pdf-link">View Paper →</p>
+        <p class="pdf-link">View Paper</p>
       </div>
     </a>
 
