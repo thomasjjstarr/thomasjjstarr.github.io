@@ -27,7 +27,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#18372F;--navy-mid:#21443A;--gold:#C5A771;--gold-lite:#D4BC8E;--gold-dim:#76602F;--cream:#F4F0E3;--cream-mid:#EAE4D3;--white:#ffffff;--text:#17241F;--text-mid:#3A4844;--text-lite:#56645F}
-body{font-family:'Outfit',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden;min-height:100vh}
+body{font-family:'Atkinson Hyperlegible Next',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden;min-height:100vh}
 .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(24,55,47,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(197,167,113,0.15)}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
 .nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;text-decoration:none}
@@ -57,11 +57,11 @@ body{font-family:'Outfit',sans-serif;background:var(--navy);color:var(--text);ov
 .contact-form{background:rgba(255,255,255,0.04);border:1px solid rgba(197,167,113,0.15);padding:52px}
 .form-label{font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;margin-top:24px}
 .form-label:first-child{margin-top:0}
-.form-input{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--white);font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;padding:13px 16px;outline:none;transition:border-color 0.2s}
+.form-input{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--white);font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:14px;font-weight:300;padding:13px 16px;outline:none;transition:border-color 0.2s}
 .form-input:focus{border-color:var(--gold)}
 .form-input::placeholder{color:rgba(255,255,255,0.75)}
 textarea.form-input{resize:vertical;min-height:130px}
-.btn-gold{display:block;width:100%;padding:16px;background:var(--gold);color:var(--navy);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;border:none;cursor:pointer;margin-top:28px;transition:background 0.3s}
+.btn-gold{display:block;width:100%;padding:16px;background:var(--gold);color:var(--navy);font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;border:none;cursor:pointer;margin-top:28px;transition:background 0.3s}
 .btn-gold:hover{background:var(--gold-lite)}
 .site-footer{background:#122A24;border-top:1px solid rgba(197,167,113,0.15);padding:60px}
 .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr 1fr;gap:40px;align-items:start;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.06)}
@@ -99,12 +99,13 @@ html body div.contact-form .form-input:focus{border-color:var(--gold);box-shadow
 html body :is(.hero,.page-hero,.contact-wrap,.philosophy-strip)::before{opacity:.3}
 
 /* ── Accessibility: skip link, visible keyboard focus, reduced motion ── */
-.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#18372F;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #C5A771;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#ffffff;color:#18372F;font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:14px;font-weight:600;padding:12px 18px;border-top:3px solid #C5A771;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .skip-link:focus{top:12px}
 :focus-visible{outline:2px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 5px #18372F}
 #main:focus{outline:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
+<link href="starr.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -155,7 +156,7 @@ html body :is(.hero,.page-hero,.contact-wrap,.philosophy-strip)::before{opacity:
       <input class="form-input" type="text" id="subject" placeholder="What's this about?">
       <label class="form-label" for="message">Message</label>
       <textarea class="form-input" id="message" placeholder="Tell me what's on your mind..."></textarea>
-      <button class="btn-gold" onclick="window.location='mailto:thomasjjstarr@gmail.com?subject='+encodeURIComponent(document.getElementById('subject').value)+'&body='+encodeURIComponent(document.getElementById('message').value)">Send Message →</button>
+      <button class="btn-gold" onclick="window.location='mailto:thomasjjstarr@gmail.com?subject='+encodeURIComponent(document.getElementById('subject').value)+'&body='+encodeURIComponent(document.getElementById('message').value)">Send Message</button>
     </div>
   </div>
 </div>
