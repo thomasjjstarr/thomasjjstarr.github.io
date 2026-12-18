@@ -44,9 +44,9 @@ html body .page-subtitle{font-size:19px;color:var(--cream)}
 
 /* Home hero */
 html body .hero{min-height:auto;padding-top:72px}
-html body .hero-inner{display:block;padding:120px 60px 112px;max-width:1200px}
-html body .hero-inner > div{max-width:600px;position:relative;z-index:2}
-html body .hero-ibis{position:absolute;z-index:1;right:-3%;top:50%;width:auto;height:118%;max-width:min(44vw,700px);object-fit:contain;object-position:right center;margin:0;transform:translateY(-50%);animation:ibis-draw 1.6s cubic-bezier(.6,.1,.2,1) .2s both}
+html body .hero-inner{display:block;width:100%;padding:120px 40px 112px;max-width:1200px}
+html body .hero-inner > div{max-width:min(600px,52vw);position:relative;z-index:2}
+html body .hero-ibis{position:absolute;z-index:1;right:3%;top:50%;width:auto;height:118%;max-width:min(40vw,640px);object-fit:contain;object-position:right center;margin:0;transform:translateY(-50%);animation:ibis-draw 1.6s cubic-bezier(.6,.1,.2,1) .2s both}
 @keyframes ibis-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 html body .hero-eyebrow{font-size:18px;font-weight:700;color:var(--cream);margin-bottom:20px}
 html body .hero-name{font-size:clamp(56px,8.4vw,124px);line-height:.92;letter-spacing:-0.02em!important;color:var(--cream);margin-bottom:28px}
@@ -129,6 +129,7 @@ html body :focus-visible{outline:3px solid var(--spruce);outline-offset:3px;box-
 }
 @media(max-width:700px){
   html body .hero-inner{padding:40px 24px 64px}
+  html body .hero-inner > div{max-width:none}
   html body .hero-ibis{position:static;display:block;height:auto;max-width:none;width:150px;transform:none;margin:32px 24px 0}
   html body .page-hero{background-image:none}
   html body .page-hero :is(.page-title,.page-subtitle){max-width:none}
